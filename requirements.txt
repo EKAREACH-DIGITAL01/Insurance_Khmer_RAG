@@ -7,7 +7,8 @@
 # To move forward: bump deliberately, re-run scripts/08 onward, and
 # regenerate the reports.
 
-streamlit[auth]==1.58.0
+# Authlib is pinned separately so this file also works as pip constraints.
+streamlit==1.58.0
 authlib==1.9.11
 joserfc==1.8.0
 google-genai==2.10.0
