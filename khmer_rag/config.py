@@ -158,6 +158,33 @@ GEN_MAX_RETRIES = 3
 
 GEN_RETRY_BACKOFF = 2.0
 
-ACTIVE_EMBEDDING_MODEL_DIR = "BAAI-BGE-M3"
+ACTIVE_EMBEDDING_MODEL_DIR = env_value("ACTIVE_INDEX_DIR", default="BAAI-BGE-M3-irc-v3")
 
 VECTOR_DB_ROOT = str(PROJECT_ROOT / "vector_db")
+
+
+# Public deployments must explicitly enable production mode; hosted platforms do so by default.
+APP_ENV = env_value("APP_ENV", default="production" if IS_HOSTED_RUNTIME else "development")
+if APP_ENV not in {"development", "production"}:
+    raise ValueError("APP_ENV must be development or production")
+PRODUCTION = APP_ENV == "production"
+AUTH_MODE = env_value("AUTH_MODE", default="oidc" if PRODUCTION else "local")
+AUTH_ALLOWED_EMAILS = frozenset(
+    part.strip().lower() for part in os.getenv("AUTH_ALLOWED_EMAILS", "").split(",") if part.strip()
+)
+CHAT_DB_PATH = env_value("CHAT_DB_PATH", default=str(PROJECT_ROOT / "chat_history.db"))
+
+
+def env_positive_int(name, default):
+    value = int(env_value(name, default=str(default)))
+    if value < 1:
+        raise ValueError(f"{name} must be a positive integer")
+    return value
+
+
+MAX_QUESTION_CHARS = env_positive_int("MAX_QUESTION_CHARS", 2000)
+REQUESTS_PER_MINUTE = env_positive_int("REQUESTS_PER_MINUTE", 5)
+REQUESTS_PER_DAY = env_positive_int("REQUESTS_PER_DAY", 100)
+GLOBAL_REQUESTS_PER_DAY = env_positive_int("GLOBAL_REQUESTS_PER_DAY", 1000)
+MAX_CONCURRENT_REQUESTS = env_positive_int("MAX_CONCURRENT_REQUESTS", 2)
+PIPELINE_TIMEOUT_SECONDS = env_positive_int("PIPELINE_TIMEOUT_SECONDS", 240)

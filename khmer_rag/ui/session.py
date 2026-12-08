@@ -5,6 +5,7 @@ import time
 import streamlit as st
 
 from khmer_rag import storage as history
+from khmer_rag.ui.auth import current_owner
 
 
 def open_chat():
@@ -18,7 +19,7 @@ def process_feedback_query():
     if not msg_id or value not in {"up", "down"}:
         return
 
-    if history.record_feedback(msg_id, value):
+    if history.record_feedback(msg_id, value, owner_id=current_owner()):
         for msg in st.session_state["messages"]:
             if str(msg.get("id")) == str(msg_id):
                 msg["feedback"] = value
@@ -33,15 +34,15 @@ def ensure_conversation(question):
     """Create a conversation on the first question and return its ID."""
     if st.session_state["conversation_id"] is None:
         st.session_state["conversation_id"] = history.create_conversation(
-            history.derive_title(question)
+            history.derive_title(question), owner_id=current_owner()
         )
     return st.session_state["conversation_id"]
 
 
 def commit_message(msg):
     """Append the finished message to session state and persist it to SQLite."""
+    history.append_message(ensure_conversation(msg["question"]), msg, owner_id=current_owner())
     st.session_state["messages"].append(msg)
-    history.append_message(ensure_conversation(msg["question"]), msg)
 
 
 def initialize_session():

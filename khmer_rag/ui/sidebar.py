@@ -1,10 +1,10 @@
 """Sidebar UI components."""
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 from khmer_rag import storage as history
 from khmer_rag.ui.assets import script_html
+from khmer_rag.ui.auth import current_owner
 from khmer_rag.ui.composer import render_rail_brand
 from khmer_rag.ui.session import ensure_conversation
 
@@ -14,7 +14,9 @@ def open_conversation(conv_id):
     to the conversation being left, so it's dropped here rather than carried
     across -- the background thread is already told to stop by the caller."""
     st.session_state["conversation_id"] = conv_id
-    st.session_state["messages"] = history.load_messages(conv_id) if conv_id else []
+    st.session_state["messages"] = (
+        history.load_messages(conv_id, owner_id=current_owner()) if conv_id else []
+    )
     st.session_state["pending_question"] = None
     st.session_state["is_generating"] = False
     st.session_state["active_run"] = None
@@ -31,7 +33,9 @@ def commit_rename(conv_id, widget_key):
     -- there is no separate save button to hunt for. An empty or whitespace-only
     title is ignored by history.rename_conversation(), which leaves the row
     named as it was rather than blank."""
-    history.rename_conversation(conv_id, st.session_state.get(widget_key, ""))
+    history.rename_conversation(
+        conv_id, st.session_state.get(widget_key, ""), owner_id=current_owner()
+    )
     st.session_state["renaming_id"] = None
 
 
@@ -41,9 +45,10 @@ def focus_rename_input():
     Streamlit has no autofocus, and a rename box you still have to click into
     is a rename box that looks broken. Runs in the usual 0-height iframe and
     reaches into window.parent, same as the other helpers here."""
-    components.html(
+    st.iframe(
         script_html("focus_rename_input.js"),
-        height=0,
+        height=1,
+        tab_index=-1,
     )
 
 
@@ -83,7 +88,7 @@ def render_sidebar():
         if st.session_state["renaming_id"] is not None:
             focus_rename_input()
 
-        conversations = history.list_conversations()
+        conversations = history.list_conversations(owner_id=current_owner())
         if not conversations:
             st.markdown(
                 '<div class="kc-rail-empty">មិនមានការសន្ទនា</div>',
@@ -151,7 +156,7 @@ def render_sidebar():
                             icon=":material/delete:",
                             width="stretch",
                         ):
-                            history.delete_conversation(conv_id)
+                            history.delete_conversation(conv_id, owner_id=current_owner())
                             if is_active:
                                 # The open conversation just stopped existing
                                 # -- land on a fresh one rather than a thread

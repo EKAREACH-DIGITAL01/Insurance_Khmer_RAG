@@ -3,6 +3,7 @@
 import re
 
 from khmer_rag.config import NGRAM_SIZE
+from khmer_rag.retrieval.query import normalize_search_text
 
 DIGIT_RUN_PATTERN = re.compile(r"[០១២៣៤៥៦៧៨៩0-9]+")
 
@@ -29,6 +30,7 @@ def khmer_aware_tokenize(text):
 
     Boost compound provision references and normalize their digits so queries
     such as មាត្រា 10 match corpus headings written as មាត្រា ១០."""
+    text = normalize_search_text(text)
     tokens = []
     # Compound provision-reference tokens first (see ARTICLE_REF_PATTERN). Done
     # over the whole text, not per-word, since the keyword ("មាត្រា"/"ប្រការ")
@@ -70,6 +72,11 @@ DISCLAIMER_TEXT = (
 REDIRECT_TEXT = "សូមទាក់ទងភ្នាក់ងារធានារ៉ាប់រងដែលមានអាជ្ញាប័ណ្ណ ឬនិយ័តករធានារ៉ាប់រងកម្ពុជា (IRC) សម្រាប់ជំនួយបន្ថែម។"
 
 NOT_KHMER_QUESTION_TEXT = "សូមសួរសំណួរជាភាសាខ្មែរដែលពាក់ព័ន្ធនឹងធានារ៉ាប់រងកម្ពុជា"
+
+INSUFFICIENT_EVIDENCE_TEXT = (
+    "រកមិនឃើញព័ត៌មានគ្រប់គ្រាន់ក្នុងឯកសារដែលមាន ដើម្បីឆ្លើយសំណួរនេះឱ្យបានច្បាស់លាស់ទេ។ "
+    "សូមបញ្ជាក់ប្រធានបទ ឆ្នាំ ឬឈ្មោះឯកសារដែលលោក/លោកស្រីចង់សួរ។"
+)
 
 GREETING_RESPONSE_TEXT = (
     "ជម្រាបសួរ! ខ្ញុំជាជំនួយការធានារ៉ាប់រងកម្ពុជា។ តើលោក/លោកស្រី មានចម្ងល់អ្វីខ្លះដែរទាក់ទងនឹងការធានារ៉ាប់រង?"

@@ -4,3 +4,15 @@
 # in app.py populates it with hard links to data/01_source_documents, so the
 # 195 MB corpus is exposed without a second copy of it on disk.
 enableStaticServing = true
+headless = true
+enableCORS = true
+enableXsrfProtection = true
+maxMessageSize = 5
+maxUploadSize = 5
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"

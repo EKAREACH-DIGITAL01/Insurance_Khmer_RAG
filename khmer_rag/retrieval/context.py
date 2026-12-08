@@ -35,7 +35,16 @@ def select_context_chunks(results):
             if context_doc_key(chunk) == top_doc
         ]
         if len(focused) >= DOC_FOCUS_MIN_HITS:
-            return focused[: min(CONTEXT_K, DOC_FOCUS_CONTEXT_K)]
+            selected = focused[: min(CONTEXT_K, DOC_FOCUS_CONTEXT_K)]
+            # A newer edition must not erase a relevant older reference from context.
+            # Keep limited alternatives so the generator can identify conflicts/dates.
+            seen = {top_doc}
+            for result in results:
+                doc = context_doc_key(result[1])
+                if doc not in seen and len(selected) < CONTEXT_K:
+                    selected.append(result)
+                    seen.add(doc)
+            return selected
 
     selected = []
     per_doc_count = {}
@@ -63,4 +72,21 @@ def select_used_sources(results):
     non_image_results = [
         (score, chunk) for score, chunk in results if not is_image_derived_source(chunk)
     ]
-    return (non_image_results or results)[:MAX_USED_SOURCES]
+    selected = []
+    seen = {}
+    for result in non_image_results or results:
+        key = context_doc_key(result[1])
+        if key in seen:
+            kept = selected[seen[key]][1]
+            pages = result[1].get("metadata", {}).get("page_numbers", [])
+            if pages:
+                kept["metadata"]["page_numbers"] = sorted(
+                    set(kept["metadata"].get("page_numbers", [])) | set(pages)
+                )
+            continue
+        if len(selected) < MAX_USED_SOURCES:
+            seen[key] = len(selected)
+            selected.append(
+                (result[0], {**result[1], "metadata": dict(result[1].get("metadata", {}))})
+            )
+    return selected

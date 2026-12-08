@@ -11,6 +11,7 @@ from khmer_rag.config import (
     EMBEDDING_LOCAL_FILES_ONLY,
     VECTOR_DB_ROOT,
 )
+from khmer_rag.ingestion.indexing import resolve_index_directory
 from khmer_rag.language import khmer_aware_tokenize
 
 
@@ -20,7 +21,7 @@ def resolve_vector_db():
 
     All three artifacts are required; guessing another model can silently
     produce incorrect retrieval."""
-    db_dir = f"{VECTOR_DB_ROOT}/{ACTIVE_EMBEDDING_MODEL_DIR}"
+    db_dir = str(resolve_index_directory(VECTOR_DB_ROOT, ACTIVE_EMBEDDING_MODEL_DIR))
     faiss_path = f"{db_dir}/khmer_insurance.index"
     metadata_path = f"{db_dir}/khmer_insurance_metadata.json"
     info_path = f"{db_dir}/embedding_model_info.json"
@@ -56,6 +57,7 @@ def load_embedding_model():
     kwargs = {
         "trust_remote_code": bool(info.get("trust_remote_code")),
         "local_files_only": EMBEDDING_LOCAL_FILES_ONLY,
+        "revision": os.getenv("EMBEDDING_REVISION") or info.get("revision"),
     }
     return SentenceTransformer(info["hf_id"], device="cpu", **kwargs)
 

@@ -6,6 +6,12 @@ include = [
     "scripts/10_compare_retrieval_modes.py", "scripts/13_generate_model_answers.py",
     "scripts/16_evaluate_safety_gates.py", "scripts/19_rag_smoke_tests.py",
     "scripts/irc_website_categories.py",
+    "scripts/25_evaluate_query_robustness.py",
+    "scripts/26_prepare_corpus.py", "scripts/27_build_curated_index.py",
+    "scripts/28_evaluate_corpus.py",
+    "scripts/29_evaluate_live_showcase.py",
+    "scripts/30_repair_ocr_pages.py",
+    "scripts/31_finalize_ocr_review.py",
 ]
 
 [tool.ruff.lint]

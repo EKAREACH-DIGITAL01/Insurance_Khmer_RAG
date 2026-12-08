@@ -1,6 +1,8 @@
 """Generator discovery, token counting, and output limits."""
 
+import httpx
 import requests
+from openai import OpenAI
 
 from khmer_rag.config import (
     DEMO_OUTPUT_HARD_CAP,
@@ -15,6 +17,16 @@ from khmer_rag.config import (
     USES_LOCAL_LLAMA_SERVER,
     env_value,
 )
+
+
+def create_generator_client(*, base_url, api_key):
+    """One retry layer only, with bounded connection and idle-read waits."""
+    return OpenAI(
+        base_url=base_url,
+        api_key=api_key,
+        max_retries=0,
+        timeout=httpx.Timeout(90.0, connect=10.0, write=30.0, pool=10.0),
+    )
 
 
 def count_tokens(text):
@@ -34,24 +46,25 @@ def count_tokens(text):
         return None
 
 
-def choose_max_tokens_live(context_results, prompt_tokens=None):
+def choose_max_tokens_live(context_results, prompt_tokens=None, *, local=None):
     """Per-query output cap for production (no expected answer available).
 
-    Sizes the cap to the LARGEST retrieved chunk's token length x headroom --
-    the answer is grounded in the retrieved context, so its faithful length is
-    bounded by its biggest source chunk. Clamped to [MAX_TOKENS_FLOOR,
-    SERVER_OUTPUT_HARD_CAP] and, when prompt_tokens is known, further tightened
-    so prompt + output stays within the server context window (a hard guard
-    against slow context-shifting). Falls back to the floor if tokenization is
-    unavailable. Mirrors scripts/13's choose_max_tokens, but keyed off the
-    retrieved chunks instead of a gold answer."""
+    Multi-section answers can span more than one chunk. Hosted reasoning models
+    also charge thinking against the output cap; give them a separate bounded
+    allowance, without increasing the local server's context window."""
+    local = USES_LOCAL_LLAMA_SERVER if local is None else local
     chunk_tokens = []
     for _score, chunk in context_results:
-        t = count_tokens(chunk.get("text") or "")
-        if t:
-            chunk_tokens.append(t)
+        t = count_tokens(chunk.get("text") or "") if local else None
+        if not t:
+            text = chunk.get("text") or ""
+            khmer_chars = sum("\u1780" <= char <= "\u17ff" for char in text)
+            t = int(khmer_chars * 1.5 + (len(text) - khmer_chars) / 3)
+        chunk_tokens.append(t)
 
-    base = max(chunk_tokens) if chunk_tokens else 0
+    base = sum(sorted(chunk_tokens, reverse=True)[:2])
+    if not local:
+        return max(4096, min(int(base * GEN_TOKEN_HEADROOM) + 2048, 8192))
     if not base:
         max_tokens = MAX_TOKENS_FLOOR
     else:
@@ -60,8 +73,9 @@ def choose_max_tokens_live(context_results, prompt_tokens=None):
 
     if prompt_tokens:
         room = SERVER_CTX_SIZE - prompt_tokens - PROMPT_TOKEN_MARGIN
-        if room < max_tokens:
-            max_tokens = max(MAX_TOKENS_FLOOR, room)
+        if room <= 0:
+            raise ValueError("Retrieved context exceeds the generator context window.")
+        max_tokens = min(max_tokens, room)
 
     return min(max_tokens, DEMO_OUTPUT_HARD_CAP)
 

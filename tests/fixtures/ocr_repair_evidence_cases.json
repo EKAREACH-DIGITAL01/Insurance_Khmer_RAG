@@ -1,0 +1,26 @@
+[
+  {
+    "id": "repaired-glossary-broker", "category": "repair_evidence", "suite": "repair",
+    "question": "យោងតាមសទ្ទានុក្រម តើជើងសាធានារ៉ាប់រង (Insurance Broker) មានន័យដូចម្តេច?",
+    "expected_docs": ["website_file_c4a172db1586"], "expected_pages": [42],
+    "evidence": ["ជើងសាធានារ៉ាប់រង", "កម្រៃជើងសាស្របច្បាប់", "Insurance Broker"]
+  },
+  {
+    "id": "repaired-strategy-enforcement", "category": "repair_evidence", "suite": "repair",
+    "question": "យោងតាមផែនការយុទ្ធសាស្ត្រ ២០២៥-២០៣០ ផ្នែក ៦.៣.៣.២ តើការធ្វើអធិការកិច្ច និង SupTech មានសកម្មភាពអ្វីខ្លះ?",
+    "expected_docs": ["website_file_39f076910114"], "expected_pages": [30],
+    "evidence": ["ការបង្ក្រាបបទល្មើស", "Early Warning System", "ធ្វើទំនើបកម្ម"]
+  },
+  {
+    "id": "repaired-micro-health-premium-2021", "category": "repair_evidence", "suite": "repair",
+    "question": "យោងតាមរបាយការណ៍ប្រចាំឆ្នាំ២០២១ តារាងទី៤ តើបុព្វលាភផលិតផលធានារ៉ាប់រងសុខភាពខ្នាតតូចនៅឆ្នាំ២០២១ មានប៉ុន្មានដុល្លារអាមេរិក?",
+    "expected_docs": ["website_file_a2a9f95557bc"], "expected_pages": [29],
+    "evidence": ["សុខភាព", "២០២១ ដុល្លារអាមេរិក", "១,១១០,១២៥"]
+  },
+  {
+    "id": "repaired-strategy-regtech", "category": "repair_evidence", "suite": "repair",
+    "question": "ក្នុងផែនការយុទ្ធសាស្ត្រ ២០២៥-២០៣០ ផ្នែក ៦.២.៣.៣ តើប្រព័ន្ធបច្ចេកវិទ្យានិយ័តកម្ម (RegTech) ត្រូវធ្វើទំនើបកម្មប្រព័ន្ធអ្វីខ្លះ?",
+    "expected_docs": ["website_file_39f076910114"], "expected_pages": [27],
+    "evidence": ["Insurance Intermediaries Information Management System", "Insurance Complaint Information Management System"]
+  }
+]

@@ -12,6 +12,7 @@ from pathlib import Path
 import requests
 
 from khmer_rag.config import ACTIVE_EMBEDDING_MODEL_DIR, SERVER_CTX_SIZE
+from khmer_rag.ingestion.indexing import resolve_index_directory
 
 OS_NAME = platform.system()
 
@@ -71,7 +72,11 @@ print(f"Generator model  : {model}")
 
 def active_embedding_model_dir():
     """Use the same retriever setting as the application."""
-    return ACTIVE_EMBEDDING_MODEL_DIR
+    return str(
+        resolve_index_directory(PROJECT_ROOT / "vector_db", ACTIVE_EMBEDDING_MODEL_DIR).relative_to(
+            PROJECT_ROOT / "vector_db"
+        )
+    )
 
 
 def verify_embedding_model():

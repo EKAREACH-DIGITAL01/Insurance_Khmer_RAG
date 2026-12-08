@@ -3,16 +3,18 @@
 import html
 
 import streamlit as st
-from openai import OpenAI
 
+from khmer_rag import config
 from khmer_rag.config import (
     DEPLOYMENT_COMMIT,
     GENERATOR_API_KEY,
     LLAMA_SERVER_URL,
     USES_LOCAL_LLAMA_SERVER,
 )
-from khmer_rag.generation.client import get_loaded_model
+from khmer_rag.generation.client import create_generator_client, get_loaded_model
+from khmer_rag.preflight import configuration_errors, read_auth
 from khmer_rag.ui.actions import install_action_row_script
+from khmer_rag.ui.auth import require_identity
 from khmer_rag.ui.branding import (
     CHATBOT_NAME,
     FAVICON_PATH,
@@ -39,6 +41,16 @@ from khmer_rag.ui.session import (
 from khmer_rag.ui.sidebar import render_sidebar
 
 
+@st.cache_resource(show_spinner=False)
+def configured_client():
+    return create_generator_client(base_url=LLAMA_SERVER_URL, api_key=GENERATOR_API_KEY)
+
+
+@st.cache_resource(show_spinner=False)
+def startup_errors():
+    return configuration_errors(config, read_auth(config.PROJECT_ROOT))
+
+
 def main():
     message_id = st.query_params.get("msg")
     is_diagnostics = st.query_params.get("view") == "diagnostics" and bool(message_id)
@@ -50,6 +62,17 @@ def main():
         # to chat" control -- the conversation rail is noise there.
         initial_sidebar_state="collapsed" if is_diagnostics else "expanded",
     )
+    if config.PRODUCTION:
+        try:
+            errors = startup_errors()
+        except Exception:
+            errors = ["Production configuration could not be read."]
+        if errors:
+            st.error(
+                "The assistant is unavailable. Ask the operator to run the deployment preflight."
+            )
+            st.stop()
+    require_identity()
     initialize_session()
     process_feedback_query()
 
@@ -89,7 +112,7 @@ def main():
         )
         st.stop()
 
-    client = OpenAI(base_url=LLAMA_SERVER_URL, api_key=GENERATOR_API_KEY)
+    client = configured_client()
     embedding_model_info = load_embedding_model_info()
     embedding_model = load_embedding_model()
     index = load_index()

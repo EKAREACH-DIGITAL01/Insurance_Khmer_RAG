@@ -1,0 +1,28 @@
+{
+  "review_date": "2026-12-07",
+  "method": "Visual inspection of the first PDF page, including the unofficial-translation label and document title. Raw PDFs are retained.",
+  "excluded_file_hashes": {
+    "6b0c65599975fef1a0736f50739fa52d4590291b9623c6de87e768478c3f109b": {
+      "reason": "unofficial_english_translation",
+      "title": "Sub-decree 275 on Insurance",
+      "source_url": "https://object.irc.gov.kh/irc-public/upload/2023/2c553702-2c4d-4898-b873-288c7fdb9a28.pdf",
+      "khmer_counterpart": "sub_decree_03",
+      "notes": "Compared both PDF covers. The English first page explicitly says Unofficial Translation by the Insurance Regulator of Cambodia and No 275 ANKr. BK; the preserved Khmer sub_decree_03 cover carries the same number and title. Exclude this duplicate translation from answer evidence, not the original Khmer document. Raw English PDF and cached OCR remain retained."
+    },
+    "bfc75b2068dc444a8fdbc2951c359e86bf5aa7107f36e3b4382a1dcae3a76e1c": {
+      "reason": "unofficial_english_translation",
+      "title": "Prakas 1038: Receiving and resolving insurance complaints",
+      "source_url": "https://object.irc.gov.kh/irc-public/upload/2024/43403bd0-a80c-463e-96d9-20e0920978dc.pdf"
+    },
+    "a22f2471c715a0d95cc2f7d50b25552e7e860301e5fa8b18b5052fb2c010b997": {
+      "reason": "unofficial_english_translation",
+      "title": "Prakas 050: Individual insurance agent registration",
+      "source_url": "https://object.irc.gov.kh/irc-public/upload/2024/ca4ccd3e-2ee7-485a-ba19-d317955aa568.pdf"
+    },
+    "4c38482fbef5c37fbb2836e579eed37308c9c172b5d27cd2c94e333599821c67": {
+      "reason": "unofficial_english_translation",
+      "title": "Prakas 024: Insurance business licensing",
+      "source_url": "https://object.irc.gov.kh/irc-public/upload/2024/1479ef87-f49e-4a6e-b769-662a67733d7b.pdf"
+    }
+  }
+}

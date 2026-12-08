@@ -1,0 +1,699 @@
+{
+  "pages": [
+    {
+      "document_id": "website_file_39f076910114",
+      "page": 9,
+      "input": "data/12_ocr_repairs/irc-v4-run3/website_file_39f076910114/page_0009.json",
+      "input_sha256": "c582dbdc3bdd2cde3b5f047cd8b9ec054abb628aab1e225f9b4861327a9a959b",
+      "source_pdf_sha256": "16336d8c74f5337d762763b2df7d2cc0d21d19dc88df89437d5786b899a06623",
+      "decision": "include",
+      "notes": "Reviewed all four frameworks and target paragraphs against physical page 9. Corrected the risk-based framework terms, old targets (4.5% and USD105), revised targets (2% and USD45), and the stated re-evaluation wording. Removed running footer.",
+      "replace": [
+        [
+          "ក្របខណ្ឌការងារចំនួន៤",
+          "ក្របខណ្ឌការងារចម្បងៗ"
+        ],
+        [
+          "ក្របខណ្ឌផ្ទៃក្នុង និងជំនាញធានារ៉ាប់រង",
+          "ក្របខណ្ឌវិជ្ជាជីវៈ និងជំនាញធានារ៉ាប់រង"
+        ],
+        [
+          "ពង្រីកអក្ខរកម្មធានារ៉ាប់រង",
+          "ពង្រឹងអក្ខរកម្មធានារ៉ាប់រង"
+        ],
+        [
+          "ប្រព័ន្ធវិភាគហានិភ័យផ្តល់សញ្ញាមុន",
+          "ប្រព័ន្ធវិភាគហានិភ័យនិងផ្តល់សញ្ញាមុន"
+        ],
+        [
+          "ប្រព័ន្ធបច្ចេកវិទ្យាសម្រាប់គ្រប់គ្រង (RegTech)",
+          "ប្រព័ន្ធបច្ចេកវិទ្យាសម្រាប់និយ័តកម្ម (RegTech)"
+        ],
+        [
+          "អត្រាកាតព្វទាន",
+          "អត្រាភាគទាន"
+        ],
+        [
+          "ជម្រៅធានារ៉ាប់រង",
+          "ដង់ស៊ីតេធានារ៉ាប់រង"
+        ],
+        [
+          "(៥,៥%)",
+          "(៤,៥%)"
+        ],
+        [
+          "១៣៥ ដុល្លារអាមេរិក",
+          "១០៥ ដុល្លារអាមេរិក"
+        ],
+        [
+          "នៃការព្យាករវិស័យធានារ៉ាប់រងកម្ពុជា",
+          "នៃការអភិវឌ្ឍវិស័យធានារ៉ាប់រងកម្ពុជា"
+        ],
+        [
+          "នាដើមឆ្នាំ២០២១",
+          "កាលពីឆ្នាំ២០២១"
+        ],
+        [
+          "\n\nផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍វិស័យធានារ៉ាប់រងកម្ពុជា ២០២៥-២០៣០\nvii",
+          ""
+        ]
+      ]
+    },
+    {
+      "document_id": "website_file_39f076910114",
+      "page": 26,
+      "input": "data/12_ocr_repairs/irc-v4-run3/website_file_39f076910114/page_0026.json",
+      "input_sha256": "0e2adb0411dafc39a8603680fb01803b693ed9c2abbe9880beadd42f287c50fa",
+      "source_pdf_sha256": "16336d8c74f5337d762763b2df7d2cc0d21d19dc88df89437d5786b899a06623",
+      "decision": "include",
+      "notes": "Full source-image comparison of capacity-building, inspection and SupTech list. Corrected staff wording, continued-inspection verbs, regulation dissemination and mandatory MPTL wording. No cross-page continuation invented.",
+      "replace": [
+        [
+          "ធនធានមនុស្សស្រ្តី",
+          "ធនធានមន្ត្រី"
+        ],
+        [
+          "សមត្ថភាពដល់មន្ត្រី",
+          "សមត្ថភាពមន្ត្រី"
+        ],
+        [
+          "កិច្ចព្រមព្រៀងធានារ៉ាប់រងបន្ត ទាំងក្នុង",
+          "កិច្ចព្រមព្រៀងធានារ៉ាប់រងបន្ត ជាដើម ទាំងក្នុង"
+        ],
+        [
+          "ការផ្សព្វផ្សាយអំពីបទប្បញ្ញត្តិ",
+          "ការផ្សព្វផ្សាយអត្ថបទប្បញ្ញត្តិ"
+        ],
+        [
+          "បង្កើនការចុះត្រួតពិនិត្យ",
+          "បន្តការចុះត្រួតពិនិត្យ"
+        ],
+        [
+          "រៀបចំ និងរៀបចំឱ្យប្រើប្រាស់",
+          "រៀបចំ និងដាក់ឱ្យប្រើប្រាស់"
+        ],
+        [
+          "ការទទួលខុសត្រូវយានយន្តភាគីទីបី",
+          "ការទទួលខុសត្រូវយានយន្តជាកាតព្វកិច្ច"
+        ],
+        [
+          "\n\nផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍វិស័យធានារ៉ាប់រងកម្ពុជា ២០២៥-២០៣០\n១៧",
+          ""
+        ]
+      ]
+    },
+    {
+      "document_id": "website_file_39f076910114",
+      "page": 6,
+      "input": "data/12_ocr_repairs/irc-v4-run3/website_file_39f076910114/page_0006.json",
+      "input_sha256": "77fc667a359324132d4f32a3a0378970c70371d769252cd6078c50f2a5e0483b",
+      "source_pdf_sha256": "16336d8c74f5337d762763b2df7d2cc0d21d19dc88df89437d5786b899a06623",
+      "decision": "include",
+      "notes": "Reviewed against the complete source image and cross-checked the damaged PDF text layer. Corrected the midterm and strategy years, IRC abbreviation, 2% target and covered-versus-paid compensation wording. The printed 'five years (2021-2024)' is retained rather than silently corrected.",
+      "replace": [
+        [
+          "មកដល់ឆ្នាំ២០២៤",
+          "មកដល់ឆ្នាំ២០២៥"
+        ],
+        [
+          "មានការរីកចម្រើនយ៉ាងគួរឱ្យកត់សម្គាល់",
+          "មានការវិវត្តយ៉ាងគួរឱ្យកត់សម្គាល់"
+        ],
+        [
+          "ដែលបានផ្ដល់សំណង",
+          "ដែលធានាផ្ដល់សំណង"
+        ],
+        [
+          "២០២៤-២០៣០",
+          "២០២៥-២០៣០"
+        ],
+        [
+          "ឧ.ធ.ក.",
+          "ន.ធ.ក."
+        ],
+        [
+          "អត្រាភាគធានារ៉ាប់រងក្នុងសេដ្ឋកិច្ច ៣%",
+          "អត្រាភាគទានធានារ៉ាប់រងក្នុងសេដ្ឋកិច្ច ២%"
+        ],
+        [
+          "\n\n---\nផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍វិស័យធានារ៉ាប់រងកម្ពុជា ២០២៥-២០៣០ iv",
+          ""
+        ]
+      ]
+    },
+    {
+      "document_id": "website_file_39f076910114",
+      "page": 8,
+      "input": "data/12_ocr_repairs/irc-v4-run3/website_file_39f076910114/page_0008.json",
+      "input_sha256": "260c2c579f53cbe059a91a514c328d824414ffb9a285002dc4bbea72ce17ff00",
+      "source_pdf_sha256": "16336d8c74f5337d762763b2df7d2cc0d21d19dc88df89437d5786b899a06623",
+      "decision": "include",
+      "notes": "Compared the executive-summary image, including every company count, reporting year, amount and qualifier. Corrected hallucinated heading/phrases, covered-versus-paid compensation wording, IRC abbreviation and the footer year. Preserved printed period wording and number values.",
+      "replace": [
+        [
+          "# សង្ខេបប្រតិបត្តិ",
+          "# សេចក្តីសង្ខេប"
+        ],
+        [
+          "ដែលបង្កជាភាពមិនប្រាកដប្រជាច្បាស់លាស់",
+          "ដែលបង្កជាភាពមិនប្រាកដប្រជាខ្ពស់"
+        ],
+        [
+          "ទៅនឹងវិបត្តិបាន",
+          "ទៅនឹងវិបត្តិនានា"
+        ],
+        [
+          "មានការរីកចម្រើនយ៉ាងគួរឱ្យកត់សម្គាល់",
+          "មានការវិវត្តយ៉ាងគួរឱ្យកត់សម្គាល់"
+        ],
+        [
+          "ដែលបានផ្ដល់សំណង",
+          "ដែលធានាផ្ដល់សំណង"
+        ],
+        [
+          "គឺជារវៀងផលនៃកិច្ចខិតខំប្រឹងប្រែង",
+          "គឺជាលទ្ធផលនៃកិច្ចខិតខំប្រឹងប្រែង"
+        ],
+        [
+          "ឧ.ធ.ក.",
+          "ន.ធ.ក."
+        ],
+        [
+          "\n\n---\nផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍វិស័យធានារ៉ាប់រងកម្ពុជា ២០២៤-២០៣០ vi",
+          ""
+        ]
+      ]
+    },
+    {
+      "document_id": "website_file_39f076910114",
+      "page": 1,
+      "input": "data/12_ocr_repairs/irc-v4-run3/website_file_39f076910114/page_0001.json",
+      "input_sha256": "b363bd7d2c6397d173dd65ab7e802a634b4a8f66463923d177798ced3ef31db9",
+      "source_pdf_sha256": "16336d8c74f5337d762763b2df7d2cc0d21d19dc88df89437d5786b899a06623",
+      "decision": "include",
+      "notes": "Source-image cover review. Corrected meeting number, cyclical year, Buddhist year and Gregorian date; retained regulator lettering visible on the seal. Manual cover transcription after the new Gemini candidate omitted/misread these details.",
+      "transcription": "ព្រះរាជាណាចក្រកម្ពុជា\nជាតិ សាសនា ព្រះមហាក្សត្រ\n\nនិយ័តករធានារ៉ាប់រងកម្ពុជា\nINSURANCE REGULATOR OF CAMBODIA\n\nផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍វិស័យធានារ៉ាប់រងកម្ពុជា\n២០២៥-២០៣០\n\nបានទទួលការឯកភាពពីក្រុមប្រឹក្សាអាជ្ញាធរសេវាហិរញ្ញវត្ថុមិនមែនធនាគារ\nក្នុងសម័យប្រជុំពេញអង្គទី១ លើកទី២៧ នាថ្ងៃពុធ ៥កើត ខែបុស្ស ឆ្នាំម្សាញ់ សប្តស័ក ព.ស.២៥៦៩\nត្រូវនឹងថ្ងៃទី២៤ ខែធ្នូ គ.ស.២០២៥\n\n២០២៥"
+    },
+    {
+      "document_id": "website_file_2f70838051e2",
+      "page": 42,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_2f70838051e2/page_0042.json",
+      "decision": "include",
+      "notes": "Compared row groups and progress percentages to page images. Continuation labels restored from PDF page 38; original page order retained.",
+      "table_header": "| ល.រ. | ផែនការសកម្មភាព | វឌ្ឍនភាពសម្រេចបាន | វឌ្ឍនភាពគិតជាភាគរយ |",
+      "replace": [
+        [
+          "ផ្សារភ្ជាប់វិស័យ",
+          "ផ្សះផ្សាវិវាទ"
+        ]
+      ],
+      "input_sha256": "c31996f0bbbddecbe12c6a6bc40d2e8e350ea14965cbe3feabf66b75db5eb732",
+      "source_pdf_sha256": "f86e1ef9e9f36797cad5e1aa09f0887733972189c2943b3840052178f8b7f304"
+    },
+    {
+      "document_id": "website_file_2f70838051e2",
+      "page": 43,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_2f70838051e2/page_0043.json",
+      "decision": "include",
+      "notes": "Compared row groups and progress percentages to page images. Continuation labels restored from PDF page 38; original page order retained.",
+      "table_header": "| ល.រ. | ផែនការសកម្មភាព | វឌ្ឍនភាពសម្រេចបាន | វឌ្ឍនភាពគិតជាភាគរយ |",
+      "replace": [
+        [
+          "សេវាកាំទ្រ",
+          "សេវាគាំទ្រ"
+        ],
+        [
+          "អាជីវកម្មភ្នាក់ងារធានារ៉ាប់រង",
+          "អាជីវកម្មអន្តរការីធានារ៉ាប់រង"
+        ]
+      ],
+      "input_sha256": "81af4cda8d5e2fa6adb9e45c735cf1b8c1963ee904fc7beae8d7c8eebdf32d45",
+      "source_pdf_sha256": "f86e1ef9e9f36797cad5e1aa09f0887733972189c2943b3840052178f8b7f304"
+    },
+    {
+      "document_id": "website_file_2f70838051e2",
+      "page": 44,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_2f70838051e2/page_0044.json",
+      "decision": "include",
+      "notes": "Compared row groups and progress percentages to page images. Continuation labels restored from PDF page 38; original page order retained.",
+      "table_header": "| ល.រ. | ផែនការសកម្មភាព | វឌ្ឍនភាពសម្រេចបាន | វឌ្ឍនភាពគិតជាភាគរយ |",
+      "input_sha256": "d19c44b013e9c728f5050604358b9d05358dcd21e615d7108ba53ab0e2b36a54",
+      "source_pdf_sha256": "f86e1ef9e9f36797cad5e1aa09f0887733972189c2943b3840052178f8b7f304"
+    },
+    {
+      "document_id": "website_file_2f70838051e2",
+      "page": 45,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_2f70838051e2/page_0045.json",
+      "decision": "include",
+      "notes": "Compared row groups and progress percentages to page images. Continuation labels restored from PDF page 38; original page order retained.",
+      "table_header": "| ល.រ. | ផែនការសកម្មភាព | វឌ្ឍនភាពសម្រេចបាន | វឌ្ឍនភាពគិតជាភាគរយ |",
+      "replace": [
+        [
+          "ឧ.ធ.ក.",
+          "ន.ធ.ក."
+        ]
+      ],
+      "input_sha256": "0a1a053a688381279cbc12536e55740ba005ded930ed78ffd9a1e5c08bb4c6b7",
+      "source_pdf_sha256": "f86e1ef9e9f36797cad5e1aa09f0887733972189c2943b3840052178f8b7f304"
+    },
+    {
+      "document_id": "website_file_2f70838051e2",
+      "page": 46,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_2f70838051e2/page_0046.json",
+      "decision": "include",
+      "notes": "Compared row groups and progress percentages to page images. Continuation labels restored from PDF page 38; original page order retained.",
+      "table_header": "| ល.រ. | ផែនការសកម្មភាព | វឌ្ឍនភាពសម្រេចបាន | វឌ្ឍនភាពគិតជាភាគរយ |",
+      "input_sha256": "20f6c009a816223d400d4e4c8261c9a027ba1c9921c1e6f27d4e0971cb4dba0c",
+      "source_pdf_sha256": "f86e1ef9e9f36797cad5e1aa09f0887733972189c2943b3840052178f8b7f304"
+    },
+    {
+      "document_id": "website_file_39f076910114",
+      "page": 51,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_39f076910114/page_0051.json",
+      "decision": "include",
+      "notes": "Checked all seven ICP rows and observed/largely observed results against page image. Removed misread footer year and corrected heading.",
+      "replace": [
+        [
+          "### បរិសិទ្ធ៖ លទ្ធផលស្វ័យវាយតម្លៃគោលការណ៍គ្រឹះធានារ៉ាប់រងរបស់ ធ.ធ.ក.",
+          "### លទ្ធផលស្វ័យវាយតម្លៃគោលការណ៍គ្រឹះធានារ៉ាប់រងរបស់ ន.ធ.ក."
+        ],
+        [
+          "ផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍វិស័យធានារ៉ាប់រងកម្ពុជា ២០២១-២០៣០ | ៤២",
+          ""
+        ]
+      ],
+      "input_sha256": "24b45cf6756cbef55e908055d899141c8f3039c57875bdf1ccdf20aad1124a76",
+      "source_pdf_sha256": "16336d8c74f5337d762763b2df7d2cc0d21d19dc88df89437d5786b899a06623"
+    },
+    {
+      "document_id": "website_file_a2a9f95557bc",
+      "page": 28,
+      "input": "data/03_raw_pages_irc_gemini/website_file_a2a9f95557bc/page_0028.json",
+      "decision": "include",
+      "notes": "Compared year/currency/percentage header hierarchy and figures to original image. Expanded merged headers; health premium 2021 corrected to 1,110,125 as printed, not inferred.",
+      "replace": [
+        [
+          "| ប្រភេទផលិតផល | ២០២០ | ២០២១ | កំណើនប្រចាំឆ្នាំ |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: |\n| | ដុល្លារអាមេរិក | % | ដុល្លារអាមេរិក | % | ដុល្លារអាមេរិក | % |",
+          "| ប្រភេទផលិតផល | ២០២០ ដុល្លារអាមេរិក | ២០២០ % | ២០២១ ដុល្លារអាមេរិក | ២០២១ % | កំណើនប្រចាំឆ្នាំ ដុល្លារអាមេរិក | កំណើនប្រចាំឆ្នាំ % |\n| --- | --- | --- | --- | --- | --- | --- |"
+        ]
+      ],
+      "input_sha256": "57037613d8334f9152e4f97756480f79df7bc6d52e8f15390a5522f313d22d50",
+      "source_pdf_sha256": "1b3020c2ced75dba1f3a00f711db33eda7052bc4a74ee2380b1d9a5adaceeea1"
+    },
+    {
+      "document_id": "website_file_a2a9f95557bc",
+      "page": 29,
+      "input": "data/03_raw_pages_irc_gemini/website_file_a2a9f95557bc/page_0029.json",
+      "decision": "include",
+      "notes": "Compared year/currency/percentage header hierarchy and figures to original image. Expanded merged headers; health premium 2021 corrected to 1,110,125 as printed, not inferred.",
+      "replace": [
+        [
+          "| ប្រភេទផលិតផល | ២០២០ | ២០២១ | កំណើនប្រចាំឆ្នាំ |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: |\n| | ដុល្លារអាមេរិក | % | ដុល្លារអាមេរិក | % | ដុល្លារអាមេរិក | % |",
+          "| ប្រភេទផលិតផល | ២០២០ ដុល្លារអាមេរិក | ២០២០ % | ២០២១ ដុល្លារអាមេរិក | ២០២១ % | កំណើនប្រចាំឆ្នាំ ដុល្លារអាមេរិក | កំណើនប្រចាំឆ្នាំ % |\n| --- | --- | --- | --- | --- | --- | --- |"
+        ],
+        [
+          "១,៩៩០,០៨៥",
+          "១,១១០,១២៥"
+        ]
+      ],
+      "input_sha256": "42423fdaa40a6a0af10e9c16b6b2500fcf83274090078352f540c3ab454c5f9d",
+      "source_pdf_sha256": "1b3020c2ced75dba1f3a00f711db33eda7052bc4a74ee2380b1d9a5adaceeea1"
+    },
+    {
+      "document_id": "website_file_c4a172db1586",
+      "page": 48,
+      "input": "data/03_raw_pages_irc_gemini/website_file_c4a172db1586/page_0048.json",
+      "decision": "include",
+      "notes": "Compared glossary continuation with image. Entry 106 is a data row, not a table header. Definition continues onto next page; no continuation text invented.",
+      "replace": [
+        [
+          "| ១០៦ |",
+          "| ល.រ. | ពាក្យគន្លឹះ | បរិយាយ |\n| --- | --- | --- |\n| ១០៦ |"
+        ],
+        [
+          "|\n|---|---|---|\n\nទំព័រទី ៤៦",
+          "|\n\nទំព័រទី ៤៦"
+        ]
+      ],
+      "input_sha256": "49293bf0b3efef852221caf1e4a4bf77caa0da8ee8af975e06045a009cde92e4",
+      "source_pdf_sha256": "5d4f0b46a9c9374314c71c052cfd251ef7d146c7916624cd935110d96cfe0277"
+    },
+    {
+      "document_id": "website_file_db047ce07365",
+      "page": 9,
+      "input": "data/03_raw_pages_irc_gemini/website_file_db047ce07365/page_0009.json",
+      "decision": "include",
+      "notes": "Compared chart's printed values, years and country columns with image. Added missing year column label; not estimated from bar heights.",
+      "replace": [
+        [
+          "| សេដ្ឋកិច្ចសកល |",
+          "| ឆ្នាំ | សេដ្ឋកិច្ចសកល |"
+        ]
+      ],
+      "input_sha256": "4ab054872b6cd4d19e95f221a4d6c3b35d2946b726d306a0bea4e20ce88dce23",
+      "source_pdf_sha256": "16d67ffada618446ed5aa4a285ff0eb47bc0415178fdb0a9517726ed2b53267c"
+    },
+    {
+      "document_id": "website_file_e7d7a25c438f",
+      "page": 12,
+      "input": "data/03_raw_pages_irc_gemini/website_file_e7d7a25c438f/page_0012.json",
+      "decision": "include",
+      "notes": "Rotated original page for review. Original OCR wrongly described a bank's semiannual report; actual form is a monthly insurance technology sandbox report. Transcribed visible fields; no filled-in data exists.",
+      "transcription": "គំរូរបាយការណ៍ប្រចាំខែស្តីពីការសាកល្បងបច្ចេកវិទ្យាធានារ៉ាប់រងក្នុងបរិស្ថានសាកល្បងបច្ចេកវិទ្យាធានារ៉ាប់រង\n\nរបាយការណ៍ប្រចាំខែ........ គ.ស........\nស្តីពីការសាកល្បងបច្ចេកវិទ្យាធានារ៉ាប់រង \"....................\" ក្នុងបរិស្ថានសាកល្បងបច្ចេកវិទ្យាធានារ៉ាប់រង\n\nចំណុចត្រូវរាយការណ៍ / ទិន្នន័យ / ការពន្យល់បន្ថែម\n១. លទ្ធផលជាក់ស្តែង ធៀបនឹងលទ្ធផលរំពឹងទុក\n   - លទ្ធផលរំពឹងទុក\n   - លទ្ធផលជាក់ស្តែង\n២. ចំនួនអតិថិជនប្រើប្រាស់បច្ចេកវិទ្យាធានារ៉ាប់រង ធៀបនឹងអតិថិជនសរុប\n៣. បញ្ហាប្រឈម និងដំណោះស្រាយ\n   - ល.រ. / បញ្ហាប្រឈម / ដំណោះស្រាយ\n៤. ការធ្វើបច្ចុប្បន្នភាពបច្ចេកវិទ្យា (Updates)\n   - មុខងារ / ពណ៌នា\n៥. ការកែកំហុសបច្ចេកវិទ្យា (Hotfixes)\n៦. ហានិភ័យសាយប័រដែលបានកើតឡើង (Cyber risk incident)\n៧. សកម្មភាពផ្សព្វផ្សាយ និងជំរុញការប្រើប្រាស់បច្ចេកវិទ្យាធានារ៉ាប់រងកំពុងសាកល្បងក្នុងបរិស្ថានសាកល្បងបច្ចេកវិទ្យាធានារ៉ាប់រង\n៨. ផ្សេងៗ",
+      "input_sha256": "67bd2190882e4633c4843dd9ebd800077d3203cd95b93cc6cffdd80928cd9442",
+      "source_pdf_sha256": "94335e03c09b6dfa8137334430594ede61ae061b85fa21349c5a6a2adb93aba7"
+    },
+    {
+      "document_id": "website_file_ed3f1922520c",
+      "page": 1,
+      "input": "data/03_raw_pages_irc_gemini/website_file_ed3f1922520c/page_0001.json",
+      "decision": "include",
+      "notes": "Verified all 28 numeric rows against source image. Retained section metric on every row; policy counts explicitly use Number, other values USD.",
+      "transcription": "Insurance Statistics\n\n1. Summary of Financial Performance and Financial Position\n\n| Description | Insurance class | Unit | 2020 | 2019 |\n| --- | --- | --- | --- | --- |\n| Gross Premium | 1. General Insurance | USD | 114,485,277.00 | 101,383,939.00 |\n| Gross Premium | 2. Life Insurance | USD | 153,374,081.00 | 144,400,835.00 |\n| Gross Premium | 3. Micro Insurance | USD | 5,034,998.00 | 7,059,819.00 |\n| Gross Premium | Total | USD | 272,894,356.00 | 252,844,593.00 |\n| Gross Claim Paid | 1. General Insurance | USD | 29,193,832.00 | 29,441,445.00 |\n| Gross Claim Paid | 2. Life Insurance | USD | 10,876,991.00 | 5,898,284.00 |\n| Gross Claim Paid | 3. Micro Insurance | USD | 854,351.00 | 1,268,074.00 |\n| Gross Claim Paid | Total | USD | 40,925,174.00 | 36,607,803.00 |\n| Gross Claim incurred | 1. General Insurance | USD | 35,664,100.00 | 31,261,999.00 |\n| Gross Claim incurred | 2. Life Insurance | USD | 11,163,862.00 | 6,140,665.00 |\n| Gross Claim incurred | 3. Micro Insurance | USD | 845,810.00 | 1,184,629.00 |\n| Gross Claim incurred | Total | USD | 47,673,772.00 | 38,587,293.00 |\n| Gross sum insured | 1. General Insurance | USD | 225,490,484,025.00 | 181,499,188,534.00 |\n| Gross sum insured | 2. Life Insurance | USD | 10,672,230,903.00 | 6,952,856,450.00 |\n| Gross sum insured | 3. Micro Insurance | USD | 766,568,043.00 | 1,853,550,267.00 |\n| Gross sum insured | Total | USD | 236,929,282,971.00 | 190,305,595,251.00 |\n| Number of policy (In Number) | 1. General Insurance | Number | 208,450.00 | 174,175.00 |\n| Number of policy (In Number) | 2. Life Insurance | Number | 398,688.00 | 386,192.00 |\n| Number of policy (In Number) | 3. Micro Insurance | Number | 345,621.00 | 759,128.00 |\n| Number of policy (In Number) | Total | Number | 952,759.00 | 1,319,495.00 |\n| Total Assets | 1. General Insurance | USD | 276,316,679.00 | 246,994,344.00 |\n| Total Assets | 2. Life Insurance | USD | 461,829,564.00 | 344,622,420.00 |\n| Total Assets | 3. Micro Insurance | USD | 3,256,996.00 | 6,048,329.00 |\n| Total Assets | Total | USD | 741,403,239.00 | 597,665,093.00 |\n| Total Shareholder's Equity | 1. General Insurance | USD | 162,526,932.00 | 145,627,719.00 |\n| Total Shareholder's Equity | 2. Life Insurance | USD | 178,614,467.00 | 146,743,685.00 |\n| Total Shareholder's Equity | 3. Micro Insurance | USD | 1,233,126.00 | 3,231,827.00 |\n| Total Shareholder's Equity | Total | USD | 342,374,525.00 | 295,603,231.00 |",
+      "input_sha256": "f394fc5cc082055e4411ee5258ff73f160cd166da5e40b511c25f06dd47da75d",
+      "source_pdf_sha256": "5c18c529c4317885bd071cc15a807654b5f7bfcd06d978130072e54e8e58e765"
+    },
+    {
+      "document_id": "website_file_c4a172db1586",
+      "page": 41,
+      "input": "data/03_raw_pages_irc_gemini/website_file_c4a172db1586/page_0041.json",
+      "decision": "include",
+      "notes": "Original OCR degenerated into repeated <br> and lost entry 88. Reconstructed the two glossary rows from the original page, preserving the continuation boundary.",
+      "transcription": "| ល.រ. / No. | ពាក្យគន្លឹះ / Key Words | បរិយាយ / Description |\n| --- | --- | --- |\n| | Investment risk management policy | ដែលមាននៅក្នុងប្រតិបត្តិការរបស់ក្រុមហ៊ុនធានារ៉ាប់រងមួយ ការពិពណ៌នានៃដំណើរការគ្រប់គ្រងហានិភ័យវិនិយោគ និងការផ្តល់មុខងារគ្រប់គ្រងហានិភ័យវិនិយោគនៅក្នុងរចនាសម្ព័ន្ធរបស់ក្រុមហ៊ុនធានារ៉ាប់រង។ The insurer's policy with respect to investment risk management including definition of the investment risk exposures that are present in an insurer's operations, a description of the investment risk management process, and assignment of the investment risk management function within the insurer's structure. |\n| ៨៨ | គោលនយោបាយវិនិយោគ / Investment policy | គោលការណ៍របស់ក្រុមហ៊ុនធានារ៉ាប់រងដែលទាក់ទងទៅនឹងបុគ្គលិកលក្ខណៈទាំងមូលសម្រាប់សំណុំវិនិយោគមួយឬសម្រាប់ការវិនិយោគរបស់ក្រុមហ៊ុនធានារ៉ាប់រងជារួម។ សេចក្តីថ្លែងការណ៍នៃគោលការណ៍វិនិយោគនៃសំណុំវិនិយោគមួយ ដែលជាធម្មតារួមមាន គោលបំណងនៃសំណុំវិនិយោគ ទំហំនៃហានិភ័យរបស់សំណុំវិនិយោគដែលអាចទទួលយកបានការកម្រិតដែលត្រូវគោរពតាមក្នុងការគ្រប់គ្រងសំណុំវិនិយោគដែលមានជាអាទិ៍តម្រូវការសន្ទនីយភាពអប្បបរមានិងបញ្ជីនៃទ្រព្យសកម្មដែលអាចទទួលយកបានឬប្រភេទនៃទ្រព្យសកម្មនៅក្នុងសំណុំវិនិយោគដែលអាចត្រូវបានវិនិយោគជាមួយនឹងល្បាយនៃទ្រព្យសកម្មគោលដៅនិងដែនកំណត់លើកម្រិតដែលសំណុំវិនិយោគអាចងាកចេញពីគោលដៅ។ The insurer's policy with respect to the overall characteristics for an investment portfolio or for the investments of the insurer as a whole. A statement of a portfolio's investment policy will normally include the objectives of the portfolio, its risk tolerance, constraints to be obeyed in the management of the portfolio, such as minimum liquidity requirements, and a list of eligible assets or asset classes in which the portfolio may be invested, along with a target asset mix and limits on how much the portfolio may diverge from the target. |",
+      "input_sha256": "eaa91ff74997631fa9d9d9a4efec6bfcc1cb5c344d6c95a9b467974a232fa1a0",
+      "source_pdf_sha256": "5d4f0b46a9c9374314c71c052cfd251ef7d146c7916624cd935110d96cfe0277"
+    },
+    {
+      "document_id": "website_file_2f70838051e2",
+      "page": 12,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_2f70838051e2/page_0012.json",
+      "decision": "include",
+      "notes": "Compared both prose sections and years to the original image; corrected mistranscribed regulation types and fraud term.",
+      "replace": [
+        [
+          "ការការពារកែក្លែងបន្លំ",
+          "ការការពារក្លែងបន្លំ"
+        ],
+        [
+          "អនុក្រឹត្យស្តីពីការធានារ៉ាប់រងជtracks",
+          "អនុក្រឹត្យស្តីពីការធានារ៉ាប់រងថ្មី"
+        ],
+        [
+          "អនុក្រឹត្យស្តីពីការធានារ៉ាប់រងខាតបង់",
+          "អនុក្រឹត្យស្តីពីការធានារ៉ាប់រងខ្នាតតូច"
+        ],
+        [
+          "អាជីវកម្មភ្នាក់ងារធានារ៉ាប់រង",
+          "អាជីវកម្មសេវាគាំទ្រអាជីវកម្មធានារ៉ាប់រង"
+        ]
+      ],
+      "input_sha256": "dec05ddb4ba08de2bc973e7dbb2e61366eb87f86f536df65afc167689c2a8602",
+      "source_pdf_sha256": "f86e1ef9e9f36797cad5e1aa09f0887733972189c2943b3840052178f8b7f304"
+    },
+    {
+      "document_id": "website_file_2f70838051e2",
+      "page": 13,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_2f70838051e2/page_0013.json",
+      "decision": "include",
+      "notes": "Compared training section with image; corrected agent entity type and corrupted collaboration phrase.",
+      "replace": [
+        [
+          "ជាបុគ្គលដោយស្វ័យប្រវត្តិ",
+          "ជារូបវន្តបុគ្គលដោយស្វ័យប្រវត្តិ"
+        ],
+        [
+          "បានប្រព្រឹត្តិការភូតជាមួយ",
+          "បានប្រជុំពិភាក្សាជាមួយ"
+        ]
+      ],
+      "input_sha256": "0d0d84290c8d781d9dd2e3fe7f372ef432efdb87aa9b97c950aa073b82013d4e",
+      "source_pdf_sha256": "f86e1ef9e9f36797cad5e1aa09f0887733972189c2943b3840052178f8b7f304"
+    },
+    {
+      "document_id": "website_file_2f70838051e2",
+      "page": 48,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_2f70838051e2/page_0048.json",
+      "decision": "include",
+      "notes": "Compared regulation titles and dates row by row with page image. Corrected misread titles and three December dates.",
+      "replace": [
+        [
+          "| ២. | ប្រកាសស្តីពីបែបបទ និងនីតិវិធីនៃការធ្វើអធិការកិច្ចធានារ៉ាប់រង | ១៥ មករា ២០២៤ |",
+          "| ២. | ប្រកាសស្តីពីបែបបទ និងនីតិវិធីនៃការធ្វើអធិការកិច្ចធានារ៉ាប់រង | ១៨ មករា ២០២៤ |"
+        ],
+        [
+          "ក្រុមហ៊ុនផ្តល់សេវាវាយតម្លៃហានិភ័យវិស័យធានារ៉ាប់រង",
+          "ក្រុមហ៊ុនផ្តល់សេវាសកម្មពលក្នុងវិស័យធានារ៉ាប់រង"
+        ],
+        [
+          "ការកំណត់ទូទៅ",
+          "ភាគទានទូទាត់"
+        ],
+        [
+          "ក្រុមហ៊ុនគណនាភារុប្ពាលកធានារ៉ាប់រង",
+          "ក្រុមហ៊ុនវាយតម្លៃហានិភ័យធានារ៉ាប់រង"
+        ],
+        [
+          "សំណង់ធានារ៉ាប់រង",
+          "សំណងធានារ៉ាប់រង"
+        ],
+        [
+          "នីតិវិធី និងវិធាននៃការគណនា",
+          "វិធាន និងវិធីសាស្ត្រនៃការគណនា"
+        ],
+        [
+          "សេវាំគាំទ្រ",
+          "សេវាគាំទ្រ"
+        ],
+        [
+          "១៥ ធ្នូ ២០២២",
+          "១៤ ធ្នូ ២០២២"
+        ]
+      ],
+      "input_sha256": "779a0444b3af7c74f16586835fd540267a4c24b1f0328c5b9722be6eedb748bd",
+      "source_pdf_sha256": "f86e1ef9e9f36797cad5e1aa09f0887733972189c2943b3840052178f8b7f304"
+    },
+    {
+      "document_id": "website_file_2f70838051e2",
+      "page": 49,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_2f70838051e2/page_0049.json",
+      "decision": "include",
+      "notes": "Compared continuation titles and dates to page image. Restored header from PDF page 48 and corrected mistranscribed titles.",
+      "table_header": "| ល.រ. | បទដ្ឋានគតិយុត្ត | កាលបរិច្ឆេទ |",
+      "replace": [
+        [
+          "សារវើណាចារណៈ",
+          "សេវាសាធារណៈ"
+        ],
+        [
+          "ប៊កាស្យូរេន",
+          "ប៊េងកាសួរេន"
+        ],
+        [
+          "ពិនិត្យកម្មនៃការធានារ៉ាប់រងបន្ត",
+          "កម្មវិធីនៃការធានារ៉ាប់រងបន្ត"
+        ],
+        [
+          "ការការពារកែវភ្នែកធានារ៉ាប់រង",
+          "ការការពារក្លែងបន្លំធានារ៉ាប់រង"
+        ],
+        [
+          "គណនីសាច់ប្រាក់ធានាសពលភាពតម្រូវរបស់ក្រុមហ៊ុនធានារ៉ាប់រង",
+          "គណនីសាច់ប្រាក់ធានាសធនភាពតម្រូវរបស់ក្រុមហ៊ុនធានារ៉ាប់រង"
+        ],
+        [
+          "ការផ្សព្វផ្សាយពាណិជ្ជកម្មលើផលិតផល",
+          "ការផ្សាយពាណិជ្ជកម្មលើផលិតផល"
+        ],
+        [
+          "ការទទួលនិងដោះស្រាយបណ្តឹង",
+          "ការទទួលនិងដោះស្រាយសំណង"
+        ],
+        [
+          "ទម្រង់របាយការណ៍ប្រចាំត្រីមាសដែលត្រូវផ្តល់ដោយ",
+          "ទម្រង់របាយការណ៍ប្រចាំខែដែលត្រូវផ្តល់ដោយ"
+        ]
+      ],
+      "input_sha256": "0784f0c30835ff5a7210f3b9f6a314747af69007a27ce8f9a4d2469893510398",
+      "source_pdf_sha256": "f86e1ef9e9f36797cad5e1aa09f0887733972189c2943b3840052178f8b7f304"
+    },
+    {
+      "document_id": "website_file_39f076910114",
+      "page": 29,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_39f076910114/page_0029.json",
+      "decision": "include",
+      "notes": "Compared section headings and bullet lists to image. Removed misread running footer, foreign characters and three altered technical phrases.",
+      "replace": [
+        [
+          "ផ្សះផ្សារវិទាទ",
+          "ផ្សះផ្សាវិវាទ"
+        ],
+        [
+          "សិក្សาวิភាគ",
+          "សិក្សាវិភាគ"
+        ],
+        [
+          "ស្តង់ដារសកម្មពល",
+          "ស្តង់ដារសវនកម្ម"
+        ],
+        [
+          "ហានិភ័យវិន័យជីវិត",
+          "ហានិភ័យវិន័យទីផ្សារ"
+        ],
+        [
+          "ធនធានមនុស្ស ន.ធ.ក.",
+          "ធនធានមន្ត្រី ន.ធ.ក."
+        ],
+        [
+          "ផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍វិស័យធានារ៉ាប់រងកម្ពុជា ២០២៤-២០៣០",
+          ""
+        ]
+      ],
+      "input_sha256": "afd74fdd49ff83874eb5b97e9e9db9bebc9917654db1b412ea290d46a1604a11",
+      "source_pdf_sha256": "16336d8c74f5337d762763b2df7d2cc0d21d19dc88df89437d5786b899a06623"
+    },
+    {
+      "document_id": "website_file_a2a9f95557bc",
+      "page": 57,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_a2a9f95557bc/page_0057.json",
+      "decision": "include",
+      "notes": "Compared both meeting captions and dates to original image. Decorative image-link placeholders removed.",
+      "input_sha256": "d3ce6f8620bab695a0d07bdc67dd4b9ee6f1409a0c9315e490473d908634b863",
+      "source_pdf_sha256": "1b3020c2ced75dba1f3a00f711db33eda7052bc4a74ee2380b1d9a5adaceeea1"
+    },
+    {
+      "document_id": "website_file_2f70838051e2",
+      "page": 2,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_2f70838051e2/page_0002.json",
+      "decision": "exclude_navigation",
+      "notes": "Reviewed contents/section-divider page; retained in archive but excluded from answer evidence.",
+      "input_sha256": "6b63ba54f7e120d2f7ca3628044cd8a09906b33bf59a7f4e3ac088c9006dad71",
+      "source_pdf_sha256": "f86e1ef9e9f36797cad5e1aa09f0887733972189c2943b3840052178f8b7f304"
+    },
+    {
+      "document_id": "website_file_39f076910114",
+      "page": 3,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_39f076910114/page_0003.json",
+      "decision": "exclude_navigation",
+      "notes": "Reviewed contents/section-divider page; retained in archive but excluded from answer evidence.",
+      "input_sha256": "8917c9f38bd380f30e9a70b57b4ea297861fe8e01868aa88def8facce9125134",
+      "source_pdf_sha256": "16336d8c74f5337d762763b2df7d2cc0d21d19dc88df89437d5786b899a06623"
+    },
+    {
+      "document_id": "website_file_a2a9f95557bc",
+      "page": 9,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_a2a9f95557bc/page_0009.json",
+      "decision": "exclude_navigation",
+      "notes": "Reviewed contents/section-divider page; retained in archive but excluded from answer evidence.",
+      "input_sha256": "b0c3bf266b1a1e30f2f88ebea23e01f943bc358b9dfb0727224d4dcabe973878",
+      "source_pdf_sha256": "1b3020c2ced75dba1f3a00f711db33eda7052bc4a74ee2380b1d9a5adaceeea1"
+    },
+    {
+      "document_id": "website_file_39f076910114",
+      "page": 2,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_39f076910114/page_0002.json",
+      "input_sha256": "b382fb1ab22f9d05b8c56a0c6277f28137feb2910bae5fb0793046a5716d848d",
+      "source_pdf_sha256": "16336d8c74f5337d762763b2df7d2cc0d21d19dc88df89437d5786b899a06623",
+      "decision": "include",
+      "notes": "Checked against the page image: complete strategic-vision quotation and publisher/year. No factual rewrite."
+    },
+    {
+      "document_id": "website_file_39f076910114",
+      "page": 4,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_39f076910114/page_0004.json",
+      "input_sha256": "7418efa8915771b293a2aba693bca6f02187980d04883b63b3462c74ba0166e2",
+      "source_pdf_sha256": "16336d8c74f5337d762763b2df7d2cc0d21d19dc88df89437d5786b899a06623",
+      "decision": "exclude_navigation",
+      "notes": "Source image is the second contents page, not substantive chapter evidence. Raw OCR retained but not indexed."
+    },
+    {
+      "document_id": "website_file_39f076910114",
+      "page": 27,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_39f076910114/page_0027.json",
+      "input_sha256": "7cf14645d3393e9712da62ec7f14609f1c3a112fa436372334c102dca413b86c",
+      "source_pdf_sha256": "16336d8c74f5337d762763b2df7d2cc0d21d19dc88df89437d5786b899a06623",
+      "decision": "include",
+      "notes": "Checked source-image prose and headings; corrected RegTech wording, connection heading, financial-liberalization wording and removed a misread running footer.",
+      "replace": [
+        [
+          "ប្រព័ន្ធបច្ចេកវិទ្យានវានុកម្ម",
+          "ប្រព័ន្ធបច្ចេកវិទ្យានិយ័តកម្ម"
+        ],
+        [
+          "តភ្ជាប់",
+          "តំណភ្ជាប់"
+        ],
+        [
+          "សមារណកម្មវិស័យហិរញ្ញវត្ថុ",
+          "សេរីភាវូបនីយកម្មវិស័យហិរញ្ញវត្ថុ"
+        ],
+        [
+          "ផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍វិស័យធានារ៉ាប់រងកម្ពុជា ២០២៤-២០៣០\n\n១៨",
+          ""
+        ]
+      ]
+    },
+    {
+      "document_id": "website_file_39f076910114",
+      "page": 30,
+      "input": "data/12_ocr_repairs/irc-v3-flash/website_file_39f076910114/page_0030.json",
+      "input_sha256": "23912e904b799393c2b2ed95d2b217b9f22a8f412a8bf7afbad0663ef78f6d8d",
+      "source_pdf_sha256": "16336d8c74f5337d762763b2df7d2cc0d21d19dc88df89437d5786b899a06623",
+      "decision": "include",
+      "notes": "Checked against physical page 30. Corrected a reversed enforcement meaning, modernization wording, continued-inspection verbs, RegTech heading and misread running footer.",
+      "replace": [
+        [
+          "ជំរុញការផ្សព្វផ្សាយអំពីបទប្បញ្ញត្តិ",
+          "ជំរុញការផ្សព្វផ្សាយអត្ថបទប្បញ្ញត្តិ"
+        ],
+        [
+          "បង្កើនការចុះត្រួតពិនិត្យ",
+          "បន្តការចុះត្រួតពិនិត្យ"
+        ],
+        [
+          "ការប្រព្រឹត្តបទល្មើស",
+          "ការបង្ក្រាបបទល្មើស"
+        ],
+        [
+          "វិសោធនកម្ម",
+          "ទំនើបកម្ម"
+        ],
+        [
+          "គ្រប់គ្រងទិន្នន័យការទទួលខុសត្រូវយានយន្តជាកាតព្វកិច្ច",
+          "គ្រប់គ្រងទិន្នន័យការធានារ៉ាប់រងការទទួលខុសត្រូវយានយន្តជាកាតព្វកិច្ច"
+        ],
+        [
+          "ដើមទុនធានារ៉ាប់រងតាមទំហំហានិភ័យ",
+          "ដើមទុនតាមទំហំហានិភ័យ"
+        ],
+        [
+          "ប្រព័ន្ធបច្ចេកវិទ្យាគ្រប់គ្រង (RegTech)",
+          "ប្រព័ន្ធបច្ចេកវិទ្យានិយ័តកម្ម (RegTech)"
+        ],
+        [
+          "ផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍វិស័យធានារ៉ាប់រងកម្ពុជា ២០២៤-២០៣០\n\n២១",
+          ""
+        ]
+      ]
+    },
+    {
+      "document_id": "website_file_db047ce07365",
+      "page": 3,
+      "input": "data/03_raw_pages_irc_gemini/website_file_db047ce07365/page_0003.json",
+      "input_sha256": "097768fbcd371d5aa51978fa785f58b0883b213d44068bccc3741aa94aca6292",
+      "source_pdf_sha256": "16d67ffada618446ed5aa4a285ff0eb47bc0415178fdb0a9517726ed2b53267c",
+      "decision": "exclude_navigation",
+      "notes": "Visually reviewed annual-report contents page. No body text; retain original image and empty OCR record outside answer evidence.",
+      "transcription": "មាតិកា"
+    },
+    {
+      "document_id": "website_file_c4a172db1586",
+      "page": 42,
+      "input": "data/03_raw_pages_irc_gemini/website_file_c4a172db1586/page_0042.json",
+      "input_sha256": "f347595e66f2ea4486d280efef9dd82f23a7c4312543cb8274a7e3e82805fcac",
+      "source_pdf_sha256": "5d4f0b46a9c9374314c71c052cfd251ef7d146c7916624cd935110d96cfe0277",
+      "decision": "include",
+      "notes": "Manual source-image transcription of glossary entries 89-91. English for entry 91 continues on the next physical page; no missing continuation has been invented. Not a new Gemini extraction.",
+      "transcription": "| ល.រ No. | ពាក្យគន្លឹះ Key Words | បរិយាយ Description |\n| --- | --- | --- |\n| ៨៩ | ចំណាត់ថ្នាក់ឥណទាន / Credit rating | ជាប្រភេទ ឬការចាត់ថ្នាក់ចំពោះអ្នកបោះផ្សាយបំណុល ឬអ្នកបោះផ្សាយឧបករណ៍បំណុល ដោយអាស្រ័យទៅលើការវាយតម្លៃសមត្ថភាពឥណទានរបស់ខ្លួន។ A category or classification that is assigned to an issuer of debt or a debt instrument based on an evaluation of its creditworthiness. |\n| ៩០ | ជើងសាធានារ៉ាប់រង / Insurance Broker | ជានីតិបុគ្គលដែលធ្វើការក្នុងគោលដៅនៃអត្ថប្រយោជន៍របស់អ្នកត្រូវបានធានារ៉ាប់រង ផ្តល់ជាសេវាប្រឹក្សា ផ្តល់ព័ត៌មានទាក់ទងនឹងប្រភេទធានារ៉ាប់រង លក្ខខណ្ឌ និងបុព្វលាភនៃកិច្ចសន្យាធានារ៉ាប់រង ធ្វើការចរចានិងរៀបចំកិច្ចសន្យាធានារ៉ាប់រងរវាងអ្នកស្នើសុំការធានារ៉ាប់រងជាមួយក្រុមហ៊ុនធានារ៉ាប់រង និងលក់បណ្ណសន្យារ៉ាប់រងដោយទទួលពីក្រុមហ៊ុនធានារ៉ាប់រងនូវកម្រៃជើងសាស្របច្បាប់។ Is a legal entity who work in the interests of insured, providing consultation, sharing information related to the types of insurance, terms and conditions, insurance premiums, negotiating and preparing insurance contracts between insurance applicants and insurance companies, and sell insurance policies by receiving lawful commissions from insurance companies. |\n| ៩១ | ជំហោងដៃ / Arm's length | ទំនាក់ទំនងអាជីវកម្ម និងប្រតិបត្តិការរវាងភាគីពីរដែលមានទំនាក់ទំនង ឬជាសម្ព័ន្ធនឹងគ្នាដោយអនុវត្តតាមលក្ខខណ្ឌទីផ្សារធម្មតាដើម្បីជៀសវាងការសង្ស័យពីការកេងចំណេញរបស់ភាគីម្ខាងលើភាគីម្ខាងទៀត។ Business relationships and transactions undertaken between two related or affiliated parties that are conducted |"
+    }
+  ]
+}

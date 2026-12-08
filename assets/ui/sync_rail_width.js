@@ -1,5 +1,8 @@
 (function () {
-  var doc = window.parent.document;
+  var win = window.parent;
+  var doc = win.document;
+  if (!doc.body || doc.body.dataset.kcRailWired) return;
+  doc.body.dataset.kcRailWired = '1';
   function measure() {
     var rail = doc.querySelector('[data-testid="stSidebar"]');
     // Collapsed rails are translated off-screen rather than removed,
@@ -13,14 +16,14 @@
     function step(t) {
       if (start === null) start = t;
       measure();
-      if (t - start < 600) window.requestAnimationFrame(step);
+      if (t - start < 600) win.requestAnimationFrame(step);
     }
-    window.requestAnimationFrame(step);
+    win.requestAnimationFrame(step);
   }
   measure();
   var rail = doc.querySelector('[data-testid="stSidebar"]');
   if (rail) {
-    new window.parent.ResizeObserver(measure).observe(rail);
+    new win.ResizeObserver(measure).observe(rail);
     rail.addEventListener('transitionstart', track);
   }
   // The collapse control lives outside the rail, and clicking it is
@@ -32,5 +35,5 @@
       track();
     }
   }, true);
-  window.parent.addEventListener('resize', measure);
+  win.addEventListener('resize', measure);
 })();

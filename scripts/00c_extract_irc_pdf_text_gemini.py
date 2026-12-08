@@ -16,6 +16,7 @@ from PIL import Image
 
 from irc_website_categories import WEBSITE_DERIVED_CATEGORIES, infer_website_category
 
+from khmer_rag.ingestion.ocr import cached_page_complete, completed_response_reason
 
 MANIFEST_PATH = Path("data/00_irc_website_scrape/manifest.json")
 METADATA_PATH = Path("data/document_metadata.json")
@@ -399,7 +400,7 @@ def missing_page_batches(page_paths, batch_size):
     for image_path in page_paths:
         page_number = int(image_path.stem.split("_")[1])
         output_path = raw_page_path(image_path.parent.name, page_number)
-        if output_path.exists():
+        if output_path.exists() and cached_page_complete(load_json(output_path, {})):
             yield [image_path], True
             continue
         batch.append(image_path)
@@ -546,19 +547,30 @@ def ocr_pages(
                 break
             continue
 
+        finish_reason = completed_response_reason(response)
+        if finish_reason != "STOP":
+            print(f"Incomplete OCR ({finish_reason}): {doc_id} {page_label}; not checkpointed")
+            failed += len(page_numbers)
+            continue
         page_texts = parse_batched_ocr_text(response.text or "", page_numbers)
         for page_number in page_numbers:
+            page_text = page_texts.get(page_number, "").strip()
+            if not page_text:
+                print(f"Empty OCR needs review: {doc_id} page {page_number}; not checkpointed")
+                failed += 1
+                continue
             save_json(
                 raw_page_path(doc_id, page_number),
                 {
                     "document_id": doc_id,
                     "page": page_number,
-                    "raw_text": page_texts.get(page_number, ""),
+                    "raw_text": page_text,
+                    "finish_reason": finish_reason,
                     "model": model,
                     "usage_metadata": str(getattr(response, "usage_metadata", "")),
                 },
             )
-        processed += len(page_numbers)
+            processed += 1
         consecutive_quota_errors = 0
         print(f"Saved OCR {page_label} in {time.time() - start:.2f}s")
 

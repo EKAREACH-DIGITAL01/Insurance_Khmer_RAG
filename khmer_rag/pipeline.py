@@ -9,6 +9,7 @@ from khmer_rag.answers import (
     resolve_curated_source_answer,
 )
 from khmer_rag.config import (
+    MAX_QUESTION_CHARS,
     MIN_QUESTION_LENGTH,
     MIN_SCORE,
     OUT_OF_DOMAIN_THRESHOLD,
@@ -21,23 +22,36 @@ from khmer_rag.generation.prompts import (
     build_context,
     build_prompt,
 )
-from khmer_rag.generation.stream import stream_answer
+from khmer_rag.generation.stream import GenerationIncompleteError, stream_answer
+from khmer_rag.generation.verification import unsupported_numbers
 from khmer_rag.language import (
     GREETING_RESPONSE_TEXT,
+    INSUFFICIENT_EVIDENCE_TEXT,
     contains_khmer_script,
     is_khmer_greeting,
 )
 from khmer_rag.policy import is_scope_violation
 from khmer_rag.provisions import resolve_provision_lookup
 from khmer_rag.retrieval.context import select_context_chunks
+from khmer_rag.retrieval.evidence import complete_service_page, rank_evidence
+from khmer_rag.retrieval.query import lexical_evidence_matches, prepare_query
 from khmer_rag.retrieval.search import (
     encode_query,
+    merge_query_results,
     reciprocal_rank_fusion,
     search_bm25,
     search_faiss,
 )
+from khmer_rag.runtime import ERROR_TEXT
+from khmer_rag.text import (
+    GENERATED_SOURCE_SECTION_PATTERN,
+    clean_provision_text,
+    has_repetition_loop,
+    normalize_answer_text,
+)
 
 logger = logging.getLogger(__name__)
+INCOMPLETE_ANSWER_TEXT = "សូមអភ័យទោស ចម្លើយមិនទាន់បានបញ្ចប់ទេ។ សូមសាកល្បងសួរម្តងទៀត ឬបំបែកសំណួរជាចំណុចតូចៗ។"
 
 
 def run_pipeline_in_thread(
@@ -54,6 +68,15 @@ def run_pipeline_in_thread(
 ):
     """Runs entirely in a background thread. Must never call any st.* API."""
     try:
+        if stop_event.is_set():
+            return
+        if (
+            not isinstance(question, str)
+            or not question.strip()
+            or len(question) > MAX_QUESTION_CHARS
+        ):
+            out_q.put(("error", "Question exceeds the allowed length or is empty."))
+            return
         if not contains_khmer_script(question):
             out_q.put(("phase", "completed"))
             out_q.put(
@@ -112,7 +135,9 @@ def run_pipeline_in_thread(
             )
             return
 
-        if is_scope_violation(question):
+        query_variants = prepare_query(question)
+        search_question = query_variants[-1]
+        if is_scope_violation(question) or is_scope_violation(search_question):
             # Deterministic, pre-retrieval check -- see SCOPE_VIOLATION_PATTERNS
             # comment block for why this can't wait for the score gate below:
             # these questions often retrieve genuinely relevant chunks (real
@@ -138,44 +163,47 @@ def run_pipeline_in_thread(
 
         out_q.put(("phase", "encoding_query"))
 
-        query_embedding, embed_time = encode_query(
-            question,
-            embedding_model,
-            embedding_model_info,
-        )
+        embeddings = []
+        embed_time = 0.0
+        for query in query_variants:
+            if stop_event.is_set():
+                break
+            embedding, elapsed = encode_query(query, embedding_model, embedding_model_info)
+            embeddings.append(embedding)
+            embed_time += elapsed
 
         out_q.put(("phase", "searching_faiss"))
 
-        results, search_time = search_faiss(
-            query_embedding,
-            index,
-            chunks,
-        )
+        dense_rankings = []
+        search_time = 0.0
+        for embedding in embeddings:
+            ranked, elapsed = search_faiss(embedding, index, chunks)
+            dense_rankings.append(ranked)
+            search_time += elapsed
+        results = merge_query_results(dense_rankings)
 
         best_score = float(results[0][0]) if results else 0.0
         min_score = float(results[-1][0]) if results else 0.0
         spread_score = best_score - min_score
         retrieval_time = embed_time + search_time
 
-        if best_score < OUT_OF_DOMAIN_THRESHOLD and not has_curated_source_candidate(
-            question, results, chunks
-        ):
-            # Don't waste a full generation cycle on a question this
-            # corpus has nothing relevant for -- FAISS always returns k
-            # results regardless of actual relevance, so a low top score
-            # here is the signal, not the chunk content itself.
-            #
-            # This gate, and best_score/min_score/spread_score above, are
-            # intentionally computed from the RAW FAISS `results` list
-            # ONLY, before BM25/fusion ever run -- the OUT_OF_DOMAIN_THRESHOLD
-            # and MIN_SCORE calibration log above is calibrated against raw
-            # FAISS cosine scores specifically, and RRF fused scores live on
-            # a different, incomparable scale (see reciprocal_rank_fusion's
-            # docstring). Curated official website facts are the narrow
-            # exception above: if their exact source is already in FAISS
-            # candidates, they proceed to BM25/fusion so their source row and
-            # deterministic answer can be built without lowering the general
-            # threshold for unrelated questions.
+        out_q.put(("phase", "searching_bm25"))
+        lexical_rankings = []
+        bm25_time = 0.0
+        for query in query_variants:
+            ranked, elapsed = search_bm25(query, bm25_index, chunks)
+            lexical_rankings.append(ranked)
+            bm25_time += elapsed
+        bm25_results = merge_query_results(lexical_rankings)
+        lexical_match = any(
+            lexical_evidence_matches(search_question, chunk) for _, chunk in bm25_results[:3]
+        )
+        curated_match = has_curated_source_candidate(
+            search_question, results + bm25_results, chunks
+        )
+        # BM25 gets a chance to rescue spelling errors before rejection. Raw
+        # cosine scores retain their scale; RRF is never used as confidence.
+        if best_score < OUT_OF_DOMAIN_THRESHOLD and not (lexical_match or curated_match):
             out_q.put(("phase", "completed"))
             out_q.put(
                 (
@@ -194,12 +222,11 @@ def run_pipeline_in_thread(
             )
             return
 
-        out_q.put(("phase", "searching_bm25"))
-        bm25_results, bm25_time = search_bm25(question, bm25_index, chunks)
-
         out_q.put(("phase", "fusing_results"))
         fusion_start = time.time()
-        fused_results = reciprocal_rank_fusion([results, bm25_results])
+        fused_results = rank_evidence(
+            search_question, reciprocal_rank_fusion([results, bm25_results])
+        )
         fusion_time = time.time() - fusion_start
         hybrid_time = bm25_time + fusion_time
 
@@ -218,11 +245,12 @@ def run_pipeline_in_thread(
         out_q.put(("phase", "building_context"))
         context_results = select_context_chunks(fused_results)
         context_results = augment_curated_context(
-            question,
+            search_question,
             context_results,
             fused_results + results + bm25_results,
             corpus=chunks,
         )
+        context_results = complete_service_page(context_results, chunks)
         context, context_length, context_time = build_context(context_results)
         out_q.put(("phase", "constructing_prompt"))
         prompt = build_prompt(
@@ -230,6 +258,7 @@ def run_pipeline_in_thread(
             context,
             low_confidence=best_score < MIN_SCORE,
             model_id=model_name,
+            normalized_question=search_question,
         )
         context_tokens = count_tokens(context)
         prompt_tokens = count_tokens(prompt)
@@ -241,7 +270,10 @@ def run_pipeline_in_thread(
         total_chars = 0
         total_tokens_out = 0
         was_stopped = False
+        incomplete = False
+        source_results = context_results
         answer_text = ""
+        verification = {"status": "extractive", "unsupported_numbers": []}
 
         # Deterministic provision lookup. When the question explicitly names a
         # provision (មាត្រា N / ប្រការ N) and we retrieved its exact chunk,
@@ -249,7 +281,7 @@ def run_pipeline_in_thread(
         # The model can't be trusted here: it summarizes the provision down to
         # its topic AND hallucinates scope not in the text. The provision's own
         # words are the most faithful, complete answer to "what does it say".
-        provision_texts = resolve_provision_lookup(question, context_results)
+        provision_texts = resolve_provision_lookup(search_question, context_results)
         if provision_texts:
             answer_text = "\n\n".join(provision_texts)
             first_token_time = time.time() - gen_start
@@ -257,35 +289,84 @@ def run_pipeline_in_thread(
             out_q.put(("token", answer_text))
             total_chars = len(answer_text)
             total_tokens_out = len(answer_text)
-        elif curated_answer := resolve_curated_source_answer(question, context_results, best_score):
+            source_results = [
+                result
+                for result in context_results
+                if clean_provision_text(result[1].get("text") or "") in provision_texts
+            ]
+        elif curated_answer := resolve_curated_source_answer(
+            search_question, context_results, best_score
+        ):
             answer_text = curated_answer
             first_token_time = time.time() - gen_start
             out_q.put(("phase", "generating_response"))
             out_q.put(("token", answer_text))
             total_chars = len(answer_text)
             total_tokens_out = len(answer_text)
+            for result in context_results:
+                if (
+                    resolve_curated_source_answer(search_question, [result], best_score)
+                    == curated_answer
+                ):
+                    source_results = [result]
+                    break
         else:
-            # Output cap sized to the largest retrieved chunk (see
-            # choose_max_tokens_live), bounded by the context window.
+            # Hosted and local models have different output/context allowances.
             max_tokens = choose_max_tokens_live(context_results, prompt_tokens)
 
-            for delta in stream_answer(client, model_name, prompt, max_tokens, stop_event):
-                answer_text += delta
-                total_chars += len(delta)
-                # A delta is one token for llama-server, an estimate for hosted APIs.
-                total_tokens_out += 1
-                if first_token_time is None:
-                    first_token_time = time.time() - gen_start
-                    out_q.put(("phase", "generating_response"))
-                out_q.put(("token", delta))
+            stream = stream_answer(client, model_name, prompt, max_tokens, stop_event)
+            try:
+                for delta in stream:
+                    answer_text += delta
+                    total_chars += len(delta)
+                    # Hosted API chunks are not necessarily individual tokens.
+                    total_tokens_out += 1
+                    if first_token_time is None:
+                        first_token_time = time.time() - gen_start
+                        out_q.put(("phase", "generating_response"))
+                    out_q.put(("token", delta))
+                    if any(
+                        GENERATED_SOURCE_SECTION_PATTERN.search(line)
+                        for line in answer_text.splitlines()
+                    ):
+                        break
+                    if has_repetition_loop(answer_text):
+                        incomplete = True
+                        break
+            except GenerationIncompleteError:
+                incomplete = True
+            finally:
+                close = getattr(stream, "close", None)
+                if close:
+                    close()
             was_stopped = stop_event.is_set()
+            # Reject invented amounts/years instead of leaving a plausible numeric answer
+            # in chat history. This is a narrow check, not a claim of full verification.
+            novel_numbers = unsupported_numbers(normalize_answer_text(answer_text), context_results)
+            verification = {"status": "numeric_check_only", "unsupported_numbers": novel_numbers}
+            if novel_numbers and not was_stopped:
+                answer_text = INSUFFICIENT_EVIDENCE_TEXT
+                source_results = []
+                verification["status"] = "rejected_unsupported_numbers"
+            if incomplete and not was_stopped:
+                answer_text = INCOMPLETE_ANSWER_TEXT
+                source_results = []
+                verification["status"] = "incomplete_not_published"
 
         generation_time = time.time() - gen_start
+        if answer_text.strip().startswith(("រកមិនឃើញ", "សូមបញ្ជាក់")):
+            source_results = []
 
         payload = {
+            "answer": normalize_answer_text(answer_text),
+            "verification": verification,
+            "query_variants": list(query_variants),
+            "lexical_rescue": best_score < OUT_OF_DOMAIN_THRESHOLD and lexical_match,
             "results": results,
             "fused_results": fused_results,
             "context_results": context_results,
+            "source_results": source_results,
+            "incomplete": incomplete,
             "best_score": best_score,
             "min_score": min_score,
             "spread_score": spread_score,
@@ -310,5 +391,5 @@ def run_pipeline_in_thread(
         out_q.put(("phase", "completed"))
         out_q.put(("done", payload))
     except Exception as e:
-        logger.exception("Answer pipeline failed")
-        out_q.put(("error", str(e)))
+        logger.error("Answer pipeline failed (%s)", type(e).__name__)
+        out_q.put(("error", ERROR_TEXT))

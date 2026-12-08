@@ -5,7 +5,6 @@ import html
 from urllib.parse import quote
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 from khmer_rag.text import normalize_answer_text
 from khmer_rag.ui.assets import script_html
@@ -13,9 +12,10 @@ from khmer_rag.ui.assets import script_html
 
 def install_action_row_script():
     """Install delegated copy and reaction handlers once per browser document."""
-    components.html(
+    st.iframe(
         script_html("install_action_row_script.js"),
-        height=0,
+        height=1,
+        tab_index=-1,
     )
 
 

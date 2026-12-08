@@ -118,3 +118,24 @@ __pycache__/
 # macOS
 .DS_Store
 .claude/settings.local.json
+
+# Versioned local corpus builds and resumable embeddings. Validation reports live in docs/.
+data/11_curated_corpus/
+vector_db/*/embedding_cache/
+vector_db/BAAI-BGE-M3-irc-v2/
+vector_db/active_index.json
+reports/corpus_validation/
+data/12_ocr_repairs/
+
+# Deployment credentials, persistent data, and SQLite backups
+.env.*
+!.env.example
+.streamlit/secrets.toml
+storage/
+backups/
+
+# The release includes a self-contained curated retrieval bundle.
+!vector_db/BAAI-BGE-M3-irc-v3/
+!vector_db/BAAI-BGE-M3-irc-v3/khmer_insurance.index
+!vector_db/BAAI-BGE-M3-irc-v3/khmer_insurance_metadata.json
+!vector_db/BAAI-BGE-M3-irc-v3/embedding_model_info.json

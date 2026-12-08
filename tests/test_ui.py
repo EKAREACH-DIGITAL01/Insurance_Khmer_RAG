@@ -22,7 +22,7 @@ class UITests(unittest.TestCase):
         self.generator = stack.enter_context(
             patch.object(application, "get_loaded_model", return_value="test-model")
         )
-        stack.enter_context(patch.object(application, "OpenAI"))
+        stack.enter_context(patch.object(application, "create_generator_client"))
         stack.enter_context(
             patch.object(application, "load_embedding_model_info", return_value={"label": "test"})
         )
@@ -79,3 +79,76 @@ class UITests(unittest.TestCase):
         self.assertTrue(
             any("https://irc.gov.kh/law.pdf" in element.value for element in self.app.markdown)
         )
+
+    def test_sign_in_gate_precedes_database_and_generator_access(self):
+        from khmer_rag.ui import auth
+
+        with (
+            patch.object(auth, "AUTH_MODE", "oidc"),
+            patch.object(auth.st, "user", {}),
+            patch.object(storage, "init_db") as database,
+        ):
+            self.app.run()
+        self.assertEqual(len(self.app.exception), 0)
+        database.assert_not_called()
+        self.generator.assert_not_called()
+        self.assertTrue(any("Sign in" in button.label for button in self.app.button))
+
+    def test_another_identity_cannot_open_diagnostics_or_send_feedback(self):
+        from khmer_rag.ui import auth
+
+        storage.init_db()
+        conv = storage.create_conversation("private", owner_id="alice")
+        storage.append_message(
+            conv,
+            {"id": "private-message", "question": "PRIVATE QUESTION", "answer": "private"},
+            owner_id="alice",
+        )
+        claims = {
+            "is_logged_in": True,
+            "iss": "https://issuer.example",
+            "sub": "bob",
+            "exp": 9999999999,
+        }
+        with patch.object(auth, "AUTH_MODE", "oidc"), patch.object(auth.st, "user", claims):
+            self.app.query_params["view"] = "diagnostics"
+            self.app.query_params["msg"] = "private-message"
+            self.app.run()
+            self.assertEqual(len(self.app.exception), 0)
+            self.assertTrue(any("No diagnostics" in element.value for element in self.app.markdown))
+            self.app.query_params["feedback_msg"] = "private-message"
+            self.app.query_params["feedback"] = "up"
+            self.app.run()
+        self.assertNotIn("feedback", storage.load_message("private-message", owner_id="alice"))
+
+    def test_changing_identity_clears_previous_working_conversation(self):
+        from khmer_rag.ui import auth
+
+        self.app.run()
+        self.app.session_state["messages"] = [{"id": "private", "answer": "previous user"}]
+        claims = {
+            "is_logged_in": True,
+            "iss": "https://issuer.example",
+            "sub": "bob",
+            "exp": 9999999999,
+        }
+        with patch.object(auth, "AUTH_MODE", "oidc"), patch.object(auth.st, "user", claims):
+            self.app.run()
+        self.assertEqual(len(self.app.exception), 0)
+        self.assertEqual(self.app.session_state["messages"], [])
+
+    def test_welcome_submission_is_persisted_and_rate_limited(self):
+        from khmer_rag.ui import submission
+
+        self.app.run()
+        with patch.object(submission, "REQUESTS_PER_MINUTE", 1):
+            self.app.text_input[0].set_value("សួស្ដី")
+            next(b for b in self.app.button if b.label == "").click()
+            self.app.run()
+            self.assertEqual(len(self.app.exception), 0)
+            self.assertEqual(len(self.app.session_state["messages"]), 1)
+            self.app.text_input[0].set_value("សួស្ដី")
+            next(b for b in self.app.button if b.label == "").click()
+            self.app.run()
+            self.assertEqual(len(self.app.session_state["messages"]), 1)
+            self.assertTrue(self.app.warning)

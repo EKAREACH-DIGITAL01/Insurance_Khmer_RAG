@@ -1,0 +1,8 @@
+{
+  "directory": "BAAI-BGE-M3-irc-v3",
+  "files": {
+    "embedding_model_info.json": "ceae02d7094901348041a62f7c908c310d26ce8aad3aea3989c7f4bb35ac86cc",
+    "khmer_insurance.index": "cc229ca54d34ede14e9929ff54c80fbb7b988718069554a7b619f1b15feb6c5d",
+    "khmer_insurance_metadata.json": "8575fed2412c62344c41ab83c9e66af54ac3dcc98f75965cbd8074b5aa291fe5"
+  }
+}

@@ -4,6 +4,7 @@ import re
 
 from khmer_rag.config import CONTEXT_K
 from khmer_rag.language import to_khmer_digits
+from khmer_rag.retrieval.query import normalize_search_text, question_years
 from khmer_rag.text import clean_reference_text
 
 
@@ -45,7 +46,7 @@ def question_matches_publication(question):
 def question_matches_policy_count(question):
     return bool(
         re.search(
-            r"(ចំនួនបណ្ណសន្យា|បណ្ណសន្យារ៉ាប់រង|number of polic|policy count)",
+            r"(ចំនួនបណ្ណសន្យា|បណ្ណសន្យា(?:ធានា)?រ៉ាប់រង|number of polic|policy count)",
             question,
             re.IGNORECASE,
         )
@@ -54,6 +55,24 @@ def question_matches_policy_count(question):
 
 def question_matches_insurance_company_count(question):
     if not re.search(r"(ប៉ុន្មាន|ចំនួន|how many|number of)", question, re.IGNORECASE):
+        return False
+    if any(
+        term in question
+        for term in (
+            "បុព្វលាភ",
+            "សំណង",
+            "បណ្ណ",
+            "សាខា",
+            "ភ្នាក់ងារ",
+            "អតិថិជន",
+            "បុគ្គលិក",
+            "ភាគរយ",
+            "ជើងសា",
+            "ប្រាក់",
+            "កើន",
+            "ថយ",
+        )
+    ):
         return False
     return bool(
         re.search(
@@ -181,8 +200,17 @@ def _is_insurance_company_count_chunk(chunk):
     return (
         chunk.get("metadata", {}).get("document_id") == INSURANCE_COMPANY_COUNT_SOURCE_DOC_ID
         and "ក្រុមហ៊ុនធានារ៉ាប់រងសរុបចំនួន" in text
-        and ("៣៩" in text or "39" in text)
+        and re.search(r"គិតត្រឹមឆ្នាំ\s*[០-៩0-9]{4}", text) is not None
     )
+
+
+def _matches_requested_period(question, chunk):
+    years = question_years(question)
+    text = normalize_search_text(chunk.get("text") or "")
+    if _is_insurance_company_count_chunk(chunk):
+        match = re.search(r"គិតត្រឹមឆ្នាំ\s*(\d{4})", text)
+        return not years or years == {match.group(1)}
+    return not years or years <= question_years(text)
 
 
 def find_insurance_company_count_results(results, limit=None):
@@ -224,7 +252,7 @@ def curated_candidate_results(question, results, corpus=()):
             "website_homepage_gross_premium_statistics",
         ):
             candidates.append(result)
-    if question_matches_policy_count(question):
+    if question_matches_policy_count(question) and "ផែនការ" not in question:
         policy_count_results = find_policy_count_results(results, limit=1)
         if not policy_count_results:
             policy_count_results = find_policy_count_results_in_corpus(corpus, limit=1)
@@ -234,7 +262,9 @@ def curated_candidate_results(question, results, corpus=()):
         if not company_count_results:
             company_count_results = find_insurance_company_count_results_in_corpus(corpus, limit=1)
         candidates.extend(company_count_results)
-    if question_matches_publication(question):
+    if question_matches_publication(question) and re.search(
+        r"(មានអ្វីខ្លះ|មានឆ្នាំណាខ្លះ|បញ្ជី|list|which reports)", question, re.IGNORECASE
+    ):
         candidates.extend(
             find_results_by_doc_id(
                 results,
@@ -244,7 +274,9 @@ def curated_candidate_results(question, results, corpus=()):
         )
     if question_matches_management_profile(question):
         candidates.extend(find_bou_chanphirou_profile_results(results, limit=2))
-    return candidates
+    return [
+        (score, chunk) for score, chunk in candidates if _matches_requested_period(question, chunk)
+    ]
 
 
 def has_curated_source_candidate(question, results, corpus=()):
@@ -258,7 +290,7 @@ def augment_curated_context(question, context_results, candidate_results, corpus
 
     merged = []
     seen = set()
-    for score, chunk in preferred:
+    for score, chunk in preferred + context_results:
         chunk_id = chunk.get("chunk_id")
         if chunk_id in seen:
             continue
@@ -273,7 +305,7 @@ def extract_management_answer(context_results):
     chunk = find_context_by_doc_id(context_results, "website_homepage_management_structure")
     if not chunk:
         return None
-    names = []
+    names, unnamed_departments = [], []
     in_khmer_list = False
     for raw in (chunk.get("text") or "").split("\n"):
         line = raw.strip()
@@ -285,18 +317,26 @@ def extract_management_answer(context_results):
         if not line or line.startswith("Official management profile asset"):
             break
         if line.startswith("នាយកដ្ឋាន"):
-            names.append(line)
+            unnamed_departments.append(line)
         elif " - " in line:
             names.append(line)
     if not names:
         return None
     items = "\n".join(f"{i}. {name}" for i, name in enumerate(names, start=1))
-    return f"ថ្នាក់ដឹកនាំ ន.ធ.ក. មានដូចខាងក្រោម៖\n{items}។"
+    answer = f"ថ្នាក់ដឹកនាំដែលប្រភពនេះបង្ហាញឈ្មោះ មានដូចខាងក្រោម៖\n{items}។"
+    if unnamed_departments:
+        departments = " និង".join(dict.fromkeys(unnamed_departments))
+        answer += f"\n\nសម្រាប់{departments} ប្រភពនេះមិនបង្ហាញឈ្មោះអ្នកដឹកនាំទេ។"
+    return answer
 
 
 def extract_publication_answer(question, context_results):
     chunks = find_contexts_by_doc_id(context_results, "website_publication_catalog")
-    if not chunks or not question_matches_publication(question):
+    if (
+        not chunks
+        or not question_matches_publication(question)
+        or not re.search(r"(មានអ្វីខ្លះ|មានឆ្នាំណាខ្លះ|បញ្ជី|list|which reports)", question, re.IGNORECASE)
+    ):
         return None
 
     chunks = sorted(chunks, key=lambda chunk: chunk.get("chunk_id", ""))
@@ -373,7 +413,7 @@ def _trend_word(current_value, previous_value):
 
 
 def extract_policy_count_answer(question, context_results):
-    if not question_matches_policy_count(question):
+    if not question_matches_policy_count(question) or "ផែនការ" in question:
         return None
     chunk = None
     for _score, candidate in context_results:
@@ -385,6 +425,16 @@ def extract_policy_count_answer(question, context_results):
         return None
 
     text = chunk.get("text") or ""
+    header = re.search(
+        r"\|[^|\n]*\|\s*(20\d{2})[^|\n]*\|\s*(20\d{2})",
+        normalize_search_text(text),
+    )
+    if not header:
+        return None
+    current_year, previous_year = header.groups()
+    requested_years = question_years(question)
+    if requested_years and not requested_years <= {current_year, previous_year}:
+        return None
     section_start = text.find("ចំនួនបណ្ណសន្យារ៉ាប់រង")
     if section_start < 0:
         return None
@@ -397,15 +447,29 @@ def extract_policy_count_answer(question, context_results):
     total_match = POLICY_COUNT_TOTAL_PATTERN.search(text)
     if total_match:
         rows.append(("សរុប", total_match.group(1), total_match.group(2)))
+    requested_types = [term for term in ("អាយុជីវិត", "ទូទៅ", "ខ្នាតតូច") if term in question]
+    if requested_types:
+        rows = [row for row in rows if any(term in row[0] for term in requested_types)]
     if not rows:
         return None
 
-    lines = ["យោងតាមតារាងចំនួនបណ្ណសន្យារ៉ាប់រង ឆ្នាំ២០២១ ប្រៀបធៀបនឹងឆ្នាំ២០២០ មានការប្រែប្រួលដូចខាងក្រោម៖"]
+    lines = [
+        f"យោងតាមតារាងចំនួនបណ្ណសន្យារ៉ាប់រង ឆ្នាំ{to_khmer_digits(current_year)} "
+        f"ប្រៀបធៀបនឹងឆ្នាំ{to_khmer_digits(previous_year)} មានការប្រែប្រួលដូចខាងក្រោម៖"
+    ]
+    if len(requested_years) == 1:
+        year = next(iter(requested_years))
+        lines = [f"ចំនួនបណ្ណសន្យាធានារ៉ាប់រងសម្រាប់ឆ្នាំ{to_khmer_digits(year)}៖"]
     for idx, (label, current, previous) in enumerate(rows, start=1):
+        if len(requested_years) == 1:
+            value = current if year == current_year else previous
+            lines.append(f"{idx}. {label}: {_stat_number(value)} បណ្ណ")
+            continue
         trend = _trend_word(current, previous)
         lines.append(
             f"{idx}. {label}: {trend}ពី {_stat_number(previous)} បណ្ណ "
-            f"ក្នុងឆ្នាំ២០២០ ទៅ {_stat_number(current)} បណ្ណ ក្នុងឆ្នាំ២០២១"
+            f"ក្នុងឆ្នាំ{to_khmer_digits(previous_year)} ទៅ {_stat_number(current)} បណ្ណ "
+            f"ក្នុងឆ្នាំ{to_khmer_digits(current_year)}"
         )
     return "\n".join(lines) + "។"
 
@@ -415,63 +479,55 @@ def extract_insurance_company_count_answer(question, context_results):
         return None
     chunk = None
     for _score, candidate in context_results:
-        if _is_insurance_company_count_chunk(candidate):
+        if _is_insurance_company_count_chunk(candidate) and _matches_requested_period(
+            question, candidate
+        ):
             chunk = candidate
             break
     if not chunk:
         return None
 
     text = chunk.get("text") or ""
-    if "ក្រុមហ៊ុនធានារ៉ាប់រងសរុបចំនួន ៣៩" not in text:
+    paragraph = re.search(r"គិតត្រឹមឆ្នាំ[^\n]+", text)
+    if not paragraph:
         return None
-
-    return (
-        "គិតត្រឹមឆ្នាំ២០២៥ ទីផ្សារធានារ៉ាប់រងកម្ពុជាមានក្រុមហ៊ុនធានារ៉ាប់រងសរុបចំនួន ៣៩ ក្នុងនោះ៖\n"
-        "1. ក្រុមហ៊ុនធានារ៉ាប់រងអាយុជីវិតចំនួន ១៣\n"
-        "2. ក្រុមហ៊ុនធានារ៉ាប់រងទូទៅចំនួន ១៨\n"
-        "3. ក្រុមហ៊ុនធានារ៉ាប់រងខ្នាតតូចចំនួន ៧\n"
-        "4. ក្រុមហ៊ុនធានារ៉ាប់រងបន្តចំនួន ១។\n"
-        "ក្នុងចំណោមក្រុមហ៊ុនទាំងនេះ មានក្រុមហ៊ុនបរទេសចំនួន ២០, "
-        "ក្រុមហ៊ុនក្នុងស្រុកចំនួន ១៧ និងក្រុមហ៊ុនចម្រុះរដ្ឋនិងឯកជនចំនួន ២។"
-    )
-
-
-def extract_bou_chanphirou_profile_answer(question, context_results):
-    if not question_matches_management_profile(question):
-        return None
-    chunks = find_contexts_by_doc_id(context_results, "website_file_ceab89ff2b0c")
-    if not chunks:
-        return None
-    text = "\n".join(chunk.get("text") or "" for chunk in chunks)
-    if "Bou Chanphirou" not in text and "BOU Chanphirou" not in text:
-        return None
-    return (
-        "ប្រវត្តិសង្ខេបរបស់ឯកឧត្តម ប៊ូ ច័ន្ទភីរូ មានដូចខាងក្រោម៖\n"
-        "1. ឯកឧត្តមជាអគ្គនាយកនៃនិយ័តករធានារ៉ាប់រងកម្ពុជា។\n"
-        "2. ក្រោយការបង្កើតអាជ្ញាធរសេវាហិរញ្ញវត្ថុមិនមែនធនាគារ នៅដើមឆ្នាំ 2021 "
-        "ឯកឧត្តមត្រូវបានតែងតាំងជាអគ្គនាយកដំបូងនៃ ន.ធ.ក.។\n"
-        "3. ឯកឧត្តមមានបទពិសោធន៍ដឹកនាំក្នុងវិស័យរដ្ឋាភិបាល 26 ឆ្នាំ។ ពីឆ្នាំ 1995 ដល់ 2002 "
-        "ឯកឧត្តមធ្វើការនៅក្រសួងពាណិជ្ជកម្ម ជាអ្នកចរចាពាណិជ្ជកម្មសេវាកម្មក្នុងអាស៊ាន។\n"
-        "4. នៅឆ្នាំ 2002 ឯកឧត្តមបានចូលរួមក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ ហើយបានបំពេញការងារ"
-        "ជិត 20 ឆ្នាំក្នុងវិស័យធានារ៉ាប់រង។ មុនតួនាទីបច្ចុប្បន្ន ឯកឧត្តមជាអគ្គនាយករងទទួលបន្ទុក"
-        "ធានារ៉ាប់រង នៃអគ្គនាយកដ្ឋានឧស្សាហកម្មហិរញ្ញវត្ថុ ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ។\n"
-        "5. ឯកឧត្តមមានតួនាទីសំខាន់ក្នុងការជំរុញការកើតឡើងនៃធានារ៉ាប់រងអាយុជីវិត និង"
-        "ធានារ៉ាប់រងខ្នាតតូចក្នុងរយៈពេលជាង 10 ឆ្នាំកន្លងមក និងត្រូវបានឧស្សាហកម្មមើលឃើញថា"
-        "ជាអ្នកសម្រេចចិត្តសំខាន់ម្នាក់ក្នុងការគាំទ្រកំណើនវិស័យធានារ៉ាប់រង។\n"
-        "6. ផ្នែកការអប់រំ ឯកឧត្តមមាន BBA ផ្នែកពាណិជ្ជកម្មពី Faculty of Business "
-        "(បច្ចុប្បន្ន NUM), MBA ផ្នែកហិរញ្ញវត្ថុពី University of Technology Sydney (UTS) "
-        "ប្រទេសអូស្ត្រាលី និងបរិញ្ញាបត្រអក្សរសាស្ត្រអង់គ្លេសពី Institute of Foreign Languages។"
-    )
+    paragraph = paragraph.group()
+    requested_types = [term for term in ("អាយុជីវិត", "ទូទៅ", "ខ្នាតតូច", "បន្ត") if term in question]
+    if len(requested_types) == 1:
+        label = "ក្រុមហ៊ុនធានារ៉ាប់រង" + requested_types[0]
+        value = re.search(re.escape(label) + r"\s*ចំនួន\s*([០-៩0-9]+)", paragraph)
+        year = re.search(r"គិតត្រឹមឆ្នាំ\s*([០-៩0-9]{4})", paragraph)
+        if not value or not year:
+            return None
+        return f"គិតត្រឹមឆ្នាំ{year.group(1)} {label}មានចំនួន {value.group(1)}។"
+    return clean_reference_text(paragraph)
 
 
 def extract_gross_premium_answer(question, context_results):
     chunk = find_context_by_doc_id(context_results, "website_homepage_gross_premium_statistics")
     if not chunk:
         return None
-    if not re.search(r"(បុព្វលាភ|premium|ស្ថិតិ)", question, re.IGNORECASE):
+    if not re.search(r"(បុព្វលាភ|premium)", question, re.IGNORECASE):
         return None
-    year_match = re.search(r"(20[0-9]{2}|២០២[០-៩]|២០១[៨-៩])", question)
-    year = to_khmer_digits(year_match.group(1)) if year_match else "២០២៥"
+    if any(
+        term in question
+        for term in (
+            "អាយុជីវិត",
+            "ទូទៅ",
+            "ខ្នាតតូច",
+            "សុទ្ធ",
+            "net",
+            "កើន",
+            "ថយ",
+            "ប្រែប្រួល",
+            "ភាគរយ",
+        )
+    ):
+        return None
+    years = question_years(question)
+    if len(years) != 1:
+        return None
+    year = to_khmer_digits(next(iter(years)))
     text = chunk.get("text") or ""
     for line in text.split("\n"):
         if year in to_khmer_digits(line) and "Total Gross Premium" in line:
@@ -493,9 +549,9 @@ def resolve_curated_source_answer(question, context_results, best_score):
     text, asset links, or adjacent material. These handlers only fire for facts
     we know are structured cleanly in the corpus.
     """
-    if answer := extract_bou_chanphirou_profile_answer(question, context_results):
-        return answer
-    if question_matches_management(question):
+    if question_matches_management(question) and re.search(
+        r"(នរណា|រណាខ្លះ|មានអ្នកណា|មានអ្វីខ្លះ)", question
+    ):
         if answer := extract_management_answer(context_results):
             return answer
     if answer := extract_policy_count_answer(question, context_results):

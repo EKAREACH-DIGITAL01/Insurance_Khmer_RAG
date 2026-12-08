@@ -10,6 +10,7 @@ from khmer_rag.config import PROJECT_ROOT
 from khmer_rag.sources import (
     SOURCE_PDF_DIRS,
     document_id_for_chunk,
+    source_reference,
 )
 
 
@@ -64,20 +65,18 @@ def render_used_sources(used_sources):
     seen = []
     for score, chunk in used_sources:
         metadata = chunk.get("metadata", {})
-        name = metadata.get("document_name", "Unknown Document")
-        source_url = metadata.get("source_url")
-        doc_id = document_id_for_chunk(chunk["chunk_id"])
-        if not any(d == doc_id for d, _, _ in seen):
-            seen.append((doc_id, name, source_url))
+        doc_id = metadata.get("document_id") or document_id_for_chunk(chunk["chunk_id"])
+        if not any(d == doc_id for d, _ in seen):
+            seen.append((doc_id, metadata))
 
     if not seen:
         return
 
     pdf_urls = publish_source_pdfs()
     items = []
-    for doc_id, name, source_url in seen:
+    for doc_id, metadata in seen:
+        name, url = source_reference(metadata, pdf_urls.get(doc_id))
         label = html.escape(name)
-        url = source_url or pdf_urls.get(doc_id)
         # A document with no PDF on disk still gets listed -- it is a real
         # source of the answer -- just without a link to follow.
         items.append(

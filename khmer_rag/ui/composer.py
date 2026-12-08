@@ -4,6 +4,7 @@ import html
 
 import streamlit as st
 
+from khmer_rag.config import MAX_QUESTION_CHARS
 from khmer_rag.language import DISCLAIMER_TEXT
 from khmer_rag.ui.branding import (
     CHATBOT_NAME,
@@ -13,6 +14,7 @@ from khmer_rag.ui.branding import (
     WELCOME_HINT,
     WELCOME_SUBLINE,
 )
+from khmer_rag.ui.submission import submit_question
 
 
 def render_welcome_greeting():
@@ -40,13 +42,14 @@ def render_welcome_form():
             question = st.text_input(
                 "Ask a Khmer legal question",
                 label_visibility="collapsed",
+                max_chars=MAX_QUESTION_CHARS,
                 placeholder="សរសេរសំណួររបស់អ្នកនៅទីនេះ...",
             )
         with col_btn:
             submitted = st.form_submit_button("")
     if submitted and question.strip():
-        st.session_state["pending_question"] = question.strip()
-        st.rerun()
+        if submit_question(question):
+            st.rerun()
 
 
 def render_rail_brand():
@@ -99,6 +102,7 @@ def render_input_bar():
                     question_value = st.text_input(
                         "Ask a follow-up question",
                         label_visibility="collapsed",
+                        max_chars=MAX_QUESTION_CHARS,
                         placeholder="សរសេរសំណួររបស់អ្នកនៅទីនេះ...",
                         key="kc_chatbar_input",
                     )

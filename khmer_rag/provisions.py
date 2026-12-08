@@ -7,6 +7,7 @@ from khmer_rag.language import (
     REDIRECT_TEXT,
     to_khmer_digits,
 )
+from khmer_rag.retrieval.query import normalize_search_text
 from khmer_rag.text import clean_provision_text
 
 
@@ -38,15 +39,15 @@ def resolve_provision_lookup(question, context_results):
     if not refs:
         return None
 
-    qn = re.sub(r"\s+", "", question)
+    qn = re.sub(r"\s+", "", normalize_search_text(question))
     # Document titles the question explicitly names, matched against the known
     # document_name of every retrieved chunk. When the question names a
     # document, a provision is only accepted if it comes from that document.
     named_docs = {
         chunk.get("metadata", {}).get("document_name", "")
         for _score, chunk in context_results
-        if re.sub(r"\s+", "", chunk.get("metadata", {}).get("document_name", ""))
-        and re.sub(r"\s+", "", chunk.get("metadata", {}).get("document_name", "")) in qn
+        if chunk.get("metadata", {}).get("document_name")
+        and re.sub(r"\s+", "", normalize_search_text(chunk["metadata"]["document_name"])) in qn
     }
 
     texts = []
@@ -56,7 +57,7 @@ def resolve_provision_lookup(question, context_results):
         heading = re.compile(
             r"^\s*" + re.escape(keyword) + r"\s*" + re.escape(num) + r"(?![០១២៣៤៥៦៧៨៩0-9])"
         )
-        match = None
+        matches = {}
         for _score, chunk in context_results:
             text = (chunk.get("text") or "").strip()
             if not heading.match(text):
@@ -64,13 +65,16 @@ def resolve_provision_lookup(question, context_results):
             doc = chunk.get("metadata", {}).get("document_name", "")
             if named_docs and doc not in named_docs:
                 continue  # right number, wrong document
-            match = clean_provision_text(text)
-            break
-        if match is not None:
-            texts.append(match)
+            matches.setdefault(doc, clean_provision_text(text))
+        if len(matches) > 1:
+            return [f"សូមបញ្ជាក់ឈ្មោះឯកសារ ឬច្បាប់ដែលលោក/លោកស្រីចង់សួរអំពី{keyword} {num}។"]
+        if matches:
+            texts.append(next(iter(matches.values())))
         elif named_docs:
             # Question named a document, but it has no such provision: don't
             # fall through to a same-numbered provision from another law.
             doc_title = next(iter(named_docs))
-            return [f"រកមិនឃើញ{keyword} {num} នៅក្នុង{doc_title}ឡើយ។ {REDIRECT_TEXT}"]
+            return [
+                f"រកមិនឃើញ{keyword} {num} ក្នុងអត្ថបទយោងដែលបានរកឃើញសម្រាប់{doc_title}។ {REDIRECT_TEXT}"
+            ]
     return texts or None

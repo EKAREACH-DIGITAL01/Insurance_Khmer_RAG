@@ -58,9 +58,7 @@ def render_message(msg):
             )
         else:
             st.markdown(
-                f'<div class="kc-alert">Out of domain &mdash; best match score '
-                f"{msg['best_score']:.3f} (below the relevance floor), so generation "
-                f"was skipped.</div>",
+                '<div class="kc-alert">រកមិនឃើញឯកសារយោងដែលសមស្របគ្រប់គ្រាន់សម្រាប់សំណួរនេះទេ។</div>',
                 unsafe_allow_html=True,
             )
     if msg["answer"]:

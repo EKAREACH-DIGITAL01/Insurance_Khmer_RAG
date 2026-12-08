@@ -18,6 +18,7 @@ from khmer_rag.ui.layout import scroll_to_bottom
 from khmer_rag.ui.messages import render_message
 from khmer_rag.ui.session import commit_message
 from khmer_rag.ui.streaming import handle_new_question
+from khmer_rag.ui.submission import submit_question
 
 
 def render_chat_page(
@@ -143,9 +144,9 @@ def render_chat_page(
         st.rerun()
 
     if action == "send":
-        st.session_state["pending_question"] = payload
-        st.markdown("</div>", unsafe_allow_html=True)
-        st.rerun()
+        if submit_question(payload):
+            st.markdown("</div>", unsafe_allow_html=True)
+            st.rerun()
 
     # Defensive: is_generating shouldn't be True here with nothing to
     # resume (pending and resuming both false) -- but if some future

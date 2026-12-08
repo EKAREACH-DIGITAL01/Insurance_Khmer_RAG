@@ -20,3 +20,50 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: python -m unittest discover -s tests -v
+
+  container:
+    # Build the actual release bundle on Linux, including cached embeddings.
+    needs: offline-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: khmer-rag:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Validate packaged index and cached model
+        run: >-
+          docker run --rm --entrypoint python
+          -e APP_ENV=development -e AUTH_MODE=local
+          -e CHAT_DB_PATH=/tmp/ci.db
+          khmer-rag:ci -m khmer_rag.preflight --models
+      - name: Production fails without credentials
+        run: |
+          if docker run --rm khmer-rag:ci; then
+            echo "Production must refuse incomplete configuration"
+            exit 1
+          fi
+      - name: Check container health and non-root runtime
+        run: |
+          docker run -d --name chatbot --entrypoint python \
+            -e APP_ENV=development -e AUTH_MODE=local \
+            -e CHAT_DB_PATH=/app/storage/chat_history.db \
+            -p 127.0.0.1:8501:8501 khmer-rag:ci \
+            -m streamlit run app.py --server.address=0.0.0.0 --server.port=8501
+          test "$(docker exec chatbot id -u)" = "10001"
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8501/_stcore/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs chatbot
+          exit 1
+      - name: Clean up
+        if: always()
+        run: docker rm -f chatbot || true

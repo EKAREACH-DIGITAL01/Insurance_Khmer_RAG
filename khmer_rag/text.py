@@ -59,22 +59,6 @@ def _dedupe_repeated_sentences(text):
     return "".join(out)
 
 
-def _trim_to_last_complete_sentence(text):
-    """Hide a dangling tail when generation stopped mid-sentence.
-
-    This does not force a period onto incomplete text. It keeps the last
-    complete Khmer sentence when doing so preserves most of the answer, which
-    reads better and is less misleading during a live demo.
-    """
-    text = text.strip()
-    if not text or text.endswith(("។", "៕", ".", "!", "?")):
-        return text
-    last = max(text.rfind("។"), text.rfind("៕"))
-    if last >= 0 and last >= len(text) * 0.55:
-        return text[: last + 1].strip()
-    return text
-
-
 def normalize_answer_text(text, final=True):
     """Clean model output before display/storage."""
     if not text:
@@ -94,8 +78,6 @@ def normalize_answer_text(text, final=True):
     cleaned = re.sub(r"(?m)^\s*[-•]\s*$\n?", "", cleaned)
     cleaned = _dedupe_repeated_sentences(cleaned)
     cleaned = fix_common_generation_typos(cleaned)
-    if final:
-        cleaned = _trim_to_last_complete_sentence(cleaned)
     return cleaned.strip()
 
 
@@ -107,9 +89,6 @@ def fix_common_generation_typos(text):
     this narrow so real source text is not broadly rewritten.
     """
     replacements = {
-        "ធានរបងខាងតូច": "ធានារ៉ាប់រងខ្នាតតូច",
-        "ធានរបងឯកជន": "ធានារ៉ាប់រងអាយុជីវិត",
-        "ធានរបងទូទៅ": "ធានារ៉ាប់រងទូទៅ",
         "ធានរបង": "ធានារ៉ាប់រង",
     }
     for wrong, right in replacements.items():
@@ -140,7 +119,7 @@ def clean_context_text_for_prompt(text):
 
 def has_repetition_loop(text):
     """Detect runaway repeated spans while streaming."""
-    compact = re.sub(r"\s+", " ", normalize_answer_text(text, final=False))
+    compact = re.sub(r"\s+", " ", text or "")
     if len(compact) < 220:
         return False
     for size in (45, 65, 90, 120):

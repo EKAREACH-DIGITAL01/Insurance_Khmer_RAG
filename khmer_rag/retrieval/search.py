@@ -43,12 +43,25 @@ def search_faiss(query_embedding, index, chunks):
 
 def search_bm25(query, bm25_index, chunks):
     search_start = time.time()
+    if not chunks:
+        return [], 0.0
     tokenized_query = khmer_aware_tokenize(query)
     scores = bm25_index.get_scores(tokenized_query)
     top_indices = np.argsort(scores)[::-1][:BM25_TOP_K]
-    results = [(float(scores[i]), chunks[i]) for i in top_indices]
+    results = [(float(scores[i]), chunks[i]) for i in top_indices if scores[i] > 0]
     search_time = time.time() - search_start
     return results, search_time
+
+
+def merge_query_results(result_lists, limit=TOP_K):
+    """Keep the best raw score per chunk across original/repaired queries."""
+    best = {}
+    for results in result_lists:
+        for score, chunk in results:
+            key = chunk["chunk_id"]
+            if key not in best or score > best[key][0]:
+                best[key] = (score, chunk)
+    return sorted(best.values(), key=lambda result: result[0], reverse=True)[:limit]
 
 
 def reciprocal_rank_fusion(result_lists, k=RRF_K):

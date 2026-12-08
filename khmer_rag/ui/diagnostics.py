@@ -7,6 +7,7 @@ import streamlit as st
 from khmer_rag import storage as history
 from khmer_rag.config import LLAMA_SERVER_URL
 from khmer_rag.sources import DOCUMENT_TYPE_KH
+from khmer_rag.ui.auth import current_owner
 from khmer_rag.ui.session import open_chat
 
 
@@ -172,7 +173,7 @@ def render_diagnostics_page(message_id):
     msg = next(
         (m for m in st.session_state["messages"] if m["id"] == message_id),
         None,
-    ) or history.load_message(message_id)
+    ) or history.load_message(message_id, owner_id=current_owner())
 
     if st.button("← Back to chat", key="back_to_chat"):
         open_chat()
@@ -192,6 +193,9 @@ def render_diagnostics_page(message_id):
         unsafe_allow_html=True,
     )
 
+    if not msg.get("diag"):
+        st.info("No diagnostics were recorded for this answer.")
+        return
     d = msg["diag"]
 
     def tok(value):
@@ -208,12 +212,15 @@ def render_diagnostics_page(message_id):
                     ("retriever model", d["embedding_model"]),
                     ("retriever device", d["embedding_device"]),
                     ("retrieval mode", "hybrid (FAISS + BM25, RRF)"),
+                    ("answer check", d.get("verification", {}).get("status", "not recorded")),
                     ("top k", d["top_k"]),
                 ],
             )
             console_block(
                 "RETRIEVAL",
                 [
+                    ("search queries", " | ".join(d.get("query_variants", [msg["question"]]))),
+                    ("lexical rescue", d.get("lexical_rescue", False)),
                     ("embed time", f"{d['embed_time']:.4f}s"),
                     ("faiss time", f"{d['search_time']:.4f}s"),
                     ("bm25 time", f"{d['bm25_time']:.4f}s"),

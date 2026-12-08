@@ -14,13 +14,14 @@ from khmer_rag.config import (
     TOP_K,
 )
 from khmer_rag.language import (
+    INSUFFICIENT_EVIDENCE_TEXT,
     NOT_KHMER_QUESTION_TEXT,
     REDIRECT_TEXT,
 )
 from khmer_rag.pipeline import run_pipeline_in_thread
 from khmer_rag.retrieval.context import select_used_sources
+from khmer_rag.runtime import ERROR_TEXT, run_bounded_pipeline
 from khmer_rag.text import (
-    has_repetition_loop,
     normalize_answer_text,
 )
 from khmer_rag.ui.layout import scroll_to_bottom
@@ -73,18 +74,21 @@ def handle_new_question(
         st.session_state["pipeline_out_q"] = out_q
 
         thread = threading.Thread(
-            target=run_pipeline_in_thread,
+            target=run_bounded_pipeline,
             args=(
-                question,
-                model_name,
-                client,
-                embedding_model,
-                embedding_model_info,
-                index,
-                bm25_index,
-                chunks,
-                out_q,
-                stop_event,
+                run_pipeline_in_thread,
+                (
+                    question,
+                    model_name,
+                    client,
+                    embedding_model,
+                    embedding_model_info,
+                    index,
+                    bm25_index,
+                    chunks,
+                    out_q,
+                    stop_event,
+                ),
             ),
             daemon=True,
         )
@@ -165,8 +169,8 @@ def handle_new_question(
                 answer_ph.markdown(
                     render_answer_html(answer_text, final=False), unsafe_allow_html=True
                 )
-                if has_repetition_loop(answer_text):
-                    stop_event.set()
+                # The worker detects loops and emits an incomplete final answer.
+                # Setting the user-cancel event here would misclassify that failure.
             elif kind == "done":
                 phase_elapsed[PHASES[current_idx]] = now - phase_start_times[PHASES[current_idx]]
                 current_idx = PHASES.index("completed")
@@ -254,11 +258,7 @@ def handle_new_question(
                 f"{REDIRECT_TEXT}"
             )
         else:
-            canned_answer = (
-                "សំណួររបស់អ្នកហាក់ដូចជាមិនទាក់ទងនឹងច្បាប់ ឬបទប្បញ្ញត្តិធានារ៉ាប់រងកម្ពុជាទេ។ "
-                "ជំនួយការនេះអាចឆ្លើយបានតែសំណួរទាក់ទងនឹងច្បាប់ធានារ៉ាប់រងប៉ុណ្ណោះ។ "
-                f"{REDIRECT_TEXT}"
-            )
+            canned_answer = INSUFFICIENT_EVIDENCE_TEXT
         commit_message(
             {
                 "id": str(uuid.uuid4()),
@@ -308,11 +308,14 @@ def handle_new_question(
         results = final_payload["results"]
         fused_results = final_payload["fused_results"]
         best_score = final_payload["best_score"]
-        used_sources = select_used_sources(final_payload["context_results"])
+        used_sources = select_used_sources(
+            final_payload.get("source_results", final_payload["context_results"])
+        )
 
         render_used_sources(used_sources)
 
-        answer_text = normalize_answer_text(answer_text)
+        answer_text = normalize_answer_text(final_payload.get("answer", answer_text))
+        answer_ph.markdown(render_answer_html(answer_text), unsafe_allow_html=True)
 
         msg = {
             "id": str(uuid.uuid4()),
@@ -337,8 +340,12 @@ def handle_new_question(
             "score_lookup": final_payload["score_lookup"],
             "best_score": best_score,
             "low_confidence": best_score < MIN_SCORE,
-            "interrupted": False,
+            "interrupted": final_payload.get("incomplete", False)
+            or final_payload.get("stopped", False),
             "diag": {
+                "query_variants": final_payload.get("query_variants", [question]),
+                "verification": final_payload.get("verification", {}),
+                "lexical_rescue": final_payload.get("lexical_rescue", False),
                 "model": model_name,
                 "embedding_model": embedding_model_info["label"],
                 "embedding_device": str(embedding_model.device),
@@ -364,7 +371,7 @@ def handle_new_question(
             },
         }
         commit_message(msg)
-    except Exception as e:
+    except Exception:
         commit_message(
             {
                 "id": str(uuid.uuid4()),
@@ -376,7 +383,7 @@ def handle_new_question(
                 "low_confidence": False,
                 "interrupted": False,
                 "errored": True,
-                "error_text": f"internal error while finalizing the answer: {e}",
+                "error_text": ERROR_TEXT,
             }
         )
     finally:

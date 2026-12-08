@@ -1,0 +1,15 @@
+{
+  "label": "BAAI/bge-m3",
+  "hf_id": "BAAI/bge-m3",
+  "trust_remote_code": false,
+  "task_aware": false,
+  "native_hf": false,
+  "chunk_count": 3264,
+  "embedding_dimension": 1024,
+  "incremental_reused_vectors": 3177,
+  "build_encode_time_sec": 22.121,
+  "build_version": "irc-source-aware-v2",
+  "max_embedding_chars": null,
+  "source_chunks_sha256": "8575fed2412c62344c41ab83c9e66af54ac3dcc98f75965cbd8074b5aa291fe5",
+  "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+}

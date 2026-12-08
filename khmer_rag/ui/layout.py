@@ -3,7 +3,6 @@
 from string import Template
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 from khmer_rag.ui.assets import (
     UI_ASSET_DIR,
@@ -13,25 +12,28 @@ from khmer_rag.ui.assets import (
 
 def sync_rail_width():
     """Keep the fixed composer aligned with Streamlit's sidebar width."""
-    components.html(
+    st.iframe(
         script_html("sync_rail_width.js"),
-        height=0,
+        height=1,
+        tab_index=-1,
     )
 
 
 def disable_rail_resize():
     """Hide Streamlit's resize handle for the fixed-width sidebar."""
-    components.html(
+    st.iframe(
         script_html("disable_rail_resize.js"),
-        height=0,
+        height=1,
+        tab_index=-1,
     )
 
 
 def scroll_to_bottom():
     """Scroll the active Streamlit viewport to the latest message."""
-    components.html(
+    st.iframe(
         script_html("scroll_to_bottom.js"),
-        height=0,
+        height=1,
+        tab_index=-1,
     )
 
 
@@ -59,7 +61,8 @@ def inject_css(is_diagnostics=False):
 
 
 def install_keyboard_handler():
-    components.html(
+    st.iframe(
         script_html("install_keyboard_handler.js"),
-        height=0,
+        height=1,
+        tab_index=-1,
     )

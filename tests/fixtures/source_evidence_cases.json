@@ -1,0 +1,38 @@
+[
+  {
+    "id": "annual-2025-company-count", "category": "source_evidence",
+    "question": "តើឆ្នាំ២០២៥ មានក្រុមហ៊ុនធានារ៉ាប់រងសរុបប៉ុន្មាននៅកម្ពុជា?",
+    "expected_docs": ["website_file_db047ce07365"],
+    "evidence": ["គិតត្រឹមឆ្នាំ២០២៥", "ក្រុមហ៊ុនធានារ៉ាប់រងសរុបចំនួន ៣៩", "អាយុជីវិតចំនួន ១៣"]
+  },
+  {
+    "id": "annual-2025-branches", "category": "source_evidence",
+    "question": "យោងតាមរបាយការណ៍ប្រចាំឆ្នាំ២០២៥ អំពីទីផ្សារធានារ៉ាប់រងកម្ពុជា តើសាខាក្រុមហ៊ុនធានារ៉ាប់រងមានចំនួនប៉ុន្មាន?",
+    "expected_docs": ["website_file_db047ce07365"],
+    "evidence": ["សាខាក្រុមហ៊ុនធានារ៉ាប់រងសរុបទាំងអស់មានចំនួន ៣៨", "១៧", "២១"]
+  },
+  {
+    "id": "feb-2026-premium", "category": "source_evidence",
+    "question": "តើបុព្វលាភដុលសរុបនៅខែកុម្ភៈ ឆ្នាំ២០២៦ មានប៉ុន្មាន?",
+    "expected_docs": ["website_file_04a424b5d11b"],
+    "evidence": ["កុម្ភៈ-២០២៦", "បុព្វលាភដុល", "30,621,108"]
+  },
+  {
+    "id": "feb-2026-policies", "category": "source_evidence",
+    "question": "តើចំនួនបណ្ណសន្យាធានារ៉ាប់រងសរុបនៅខែកុម្ភៈ ឆ្នាំ២០២៦ មានប៉ុន្មាន?",
+    "expected_docs": ["website_file_04a424b5d11b"],
+    "evidence": ["កុម្ភៈ-២០២៦", "ចំនួនបណ្ណសន្យារ៉ាប់រង", "269,355"]
+  },
+  {
+    "id": "directory-not-annual", "category": "source_evidence",
+    "question": "តើទំព័រគ្រឹះស្ថានធានារ៉ាប់រងរាយសមាគមអ្វីខ្លះ?",
+    "expected_docs": ["website_1fab36e16db2"],
+    "evidence": ["សមាគមជើងសាធានារ៉ាប់រងកម្ពុជា", "សមាគមធានារ៉ាប់រងកម្ពុជា"]
+  },
+  {
+    "id": "service-professional-change-fee", "category": "source_evidence",
+    "question": "តើកម្រៃសេវារដ្ឋបាលសម្រាប់ស្នើសុំអនុញ្ញាតផ្លាស់ប្តូរបុគ្គលវិជ្ជាជីវៈជើងសាធានារ៉ាប់រងមានប៉ុន្មាន?",
+    "expected_docs": ["website_file_41af68b2941d"],
+    "evidence": ["កម្រៃសេវារដ្ឋបាល ២ លានរៀល ក្នុង ១ រូប"]
+  }
+]
